@@ -3,7 +3,12 @@ name: Collect TSM prices
 on:
   schedule:
     - cron: "17 * * * *"   # hourly at :17 UTC
-  workflow_dispatch: {}     # "Run workflow" button for manual runs
+  workflow_dispatch:        # "Run workflow" button for manual runs
+    inputs:
+      test_ping:
+        description: "Send a test message to Discord"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,6 +29,7 @@ jobs:
       - name: Collect and analyze
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TEST_PING: ${{ inputs.test_ping }}
         run: python collector/collect.py
       - name: Commit new data
         run: |

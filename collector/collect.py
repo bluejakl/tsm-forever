@@ -44,6 +44,13 @@ def main():
     state = load_json(STATE, {})
     os.makedirs(DATA, exist_ok=True)
 
+    if os.environ.get("TEST_PING") == "true":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import analyze
+        analyze.send_discord("✅ TSM Forever alerts are connected. Deals, rising prices and big moves "
+                             "for RP Horde will post here when TSM publishes a new scan.")
+        print("Sent test ping.")
+
     realm = fetch_csv(cfg["realm_url"])
     scan = realm[0]["updatedAt"]
     new_realm = scan != state.get("last_realm_scan")
