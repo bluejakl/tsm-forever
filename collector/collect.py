@@ -140,6 +140,12 @@ def main():
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import analyze
     analyze.run()
+    import dashboard_data
+    dashboard_data.main()
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write("new_scan=true\n")
     return 0
 
 

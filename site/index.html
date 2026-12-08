@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSM Forever: RP Horde auction house</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e3e0d8;
+    --ok: #2f7d4f; --bad: #b3412f; --accent: #3c63b5; --gold: #a8801c;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161614; --panel: #201f1d; --fg: #ecebe6; --muted: #a29f97; --line: #34322e;
+            --ok: #5cb37f; --bad: #e07a66; --accent: #7fa2e8; --gold: #d9b14a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: 1.9rem; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; margin: 0 0 4px; }
+  .lede { margin: 0 0 20px; max-width: 60rem; }
+  .sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .label { color: var(--muted); font-size: 0.8rem; }
+  .big { font-family: var(--serif); font-size: 1.7rem; margin: 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .note { color: var(--muted); font-size: 0.78rem; }
+  section { margin-bottom: 32px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 0.85rem; color: var(--muted); }
+  select { font: inherit; color: var(--fg); background-color: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 0.78rem; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .num { text-align: right; }
+  a { color: var(--accent); }
+  .good { color: var(--ok); } .bad { color: var(--bad); }
+  .chart { position: relative; min-height: 120px; margin-bottom: 12px; }
+  .chart svg { display: block; }
+  .chart text { fill: var(--muted); font-size: 12px; }
+  .tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; box-shadow: 0 4px 14px rgba(0,0,0,.15); white-space: nowrap; display: none; }
+  .empty { color: var(--muted); padding: 16px 0; }
+  details { color: var(--muted); font-size: 0.85rem; }
+  footer { color: var(--muted); font-size: 0.78rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>TSM Forever: RP Horde auction house</h1>
+  <p class="lede" id="lede">Loading the latest scan…</p>
+
+  <div class="tiles">
+    <div class="card"><div class="label">Latest realm scan</div><div class="big" id="t-scan">—</div><div class="note">TSM posts a new one about every 3 hours</div></div>
+    <div class="card"><div class="label">Deals flagged</div><div class="big" id="t-deals">—</div><div class="note" id="t-deals-note">—</div></div>
+    <div class="card"><div class="label">Rising / big moves</div><div class="big" id="t-moves">—</div><div class="note">Since about a day ago / since the last scan</div></div>
+    <div class="card"><div class="label">Scans saved (last 14 days)</div><div class="big" id="t-snaps">—</div><div class="note" id="t-snaps-note">—</div></div>
+  </div>
+
+  <section>
+    <h2>Deals to buy right now</h2>
+    <p class="sub">Cheapest listing vs. its normal price. "Profit each" is normal minus cheapest, before the 5% AH cut. <span id="basis-note"></span></p>
+    <div class="controls">
+      <label for="deal-sort">Sort by</label>
+      <select id="deal-sort">
+        <option value="score">Best value (profit × demand)</option>
+        <option value="profit_g">Profit each</option>
+        <option value="pct_under">% under normal</option>
+        <option value="region_sold_per_day">Sold per day</option>
+        <option value="price_g">Cheapest first</option>
+      </select>
+      <label for="deal-n">Show</label>
+      <select id="deal-n"><option value="25">25</option><option value="50">50</option><option value="1000">All</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th class="num">Cheapest</th><th class="num">Normal</th><th class="num">Under normal</th><th class="num">Profit each</th><th class="num">Sold/day (region)</th></tr></thead>
+      <tbody id="deal-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Profession materials vs. TSM historical price</h2>
+    <p class="sub">Market value now vs. TSM's historical value. Green is cheaper than usual (buy); red is pricier (sell).</p>
+    <div class="controls">
+      <label for="mat-prof">Profession</label>
+      <select id="mat-prof">
+        <option value="">All</option>
+        <option value="Blacksmithing">Blacksmithing (Jakl)</option>
+        <option value="Mining">Mining (Jakl)</option>
+        <option value="Tailoring">Tailoring (Morwyn)</option>
+        <option value="Enchanting">Enchanting (Morwyn)</option>
+        <option value="Gems and elementals">Gems and elementals</option>
+      </select>
+    </div>
+    <div class="card chart" id="mat-chart"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>Profession</th><th class="num">Market</th><th class="num">Cheapest now</th><th class="num">Historical</th><th class="num">vs. historical</th><th class="num">Sold/day (region)</th></tr></thead>
+      <tbody id="mat-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Price history</h2>
+    <p class="sub">Market value (line) and cheapest listing (dots) of one material across every saved scan.</p>
+    <div class="controls"><label for="hist-item">Material</label><select id="hist-item"></select></div>
+    <div class="card chart" id="hist-chart"></div>
+  </section>
+
+  <details>
+    <summary>How these numbers are made</summary>
+    <p>Prices come from TradeSkillMaster's free public files for WoW Forever (US, RP Horde auction house). A GitHub job checks hourly, saves each new scan, and rebuilds this page. "Sold/day (region)" is TSM's estimate across all US Forever realms, so read it as demand, not what our AH alone will move. Until 6 scans are saved, "normal" is the lower of TSM's market and historical values; after that it is the median of our own saved scans.</p>
+    <p>Code and data: <a href="https://github.com/bluejakl/tsm-forever">github.com/bluejakl/tsm-forever</a>. Prices: <a href="https://tradeskillmaster.com/public-data">tradeskillmaster.com/public-data</a>.</p>
+  </details>
+  <footer id="foot"></footer>
+</main>
+
+<script src="d3.min.js"></script>
+<script>
+const S = { sort: 'score', n: 25, prof: '', hist: 'Thorium Bar' };
+let D = {};
+const $ = (id) => document.getElementById(id);
+const gold = (g) => {
+  if (g == null || isNaN(g)) return '—';
+  const c = Math.round(g * 10000), gg = Math.floor(c / 10000), s = Math.floor((c % 10000) / 100), cc = c % 100;
+  if (gg) return gg + 'g ' + String(s).padStart(2, '0') + 's';
+  if (s) return s + 's ' + String(cc).padStart(2, '0') + 'c';
+  return cc + 'c';
+};
+const fmtTime = (iso) => d3.utcFormat('%b %-d, %H:%M UTC')(new Date(iso));
+const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : null;
+const cell = (tr, text, cls) => { const td = tr.insertCell(); td.textContent = text; if (cls) td.className = cls; return td; };
+
+async function load() {
+  const names = ['status', 'deals', 'materials', 'history'];
+  const res = await Promise.all(names.map((n) => fetch(`data/${n}.json`, { cache: 'no-store' }).then((r) => r.json())));
+  names.forEach((n, i) => { D[n] = res[i].rows; });
+  drawAll();
+}
+
+function drawHeader() {
+  const st = D.status[0], top = D.deals[0];
+  $('t-scan').textContent = d3.utcFormat('%b %-d, %H:%M')(new Date(st.realm_scan));
+  $('t-deals').textContent = st.deals;
+  $('t-deals-note').textContent = `Under ${st.max_price_gold}g, ${st.dip_pct}%+ below normal, sells ${st.min_region_sold_per_day}+/day in region`;
+  $('t-moves').textContent = `${st.rising} / ${st.big_moves}`;
+  $('t-snaps').textContent = st.snapshots;
+  $('t-snaps-note').textContent = st.snapshots >= 6 ? '"Normal" now uses our own history' : `"Normal" switches to our own history at 6 (${6 - st.snapshots} to go)`;
+  $('basis-note').textContent = st.snapshots >= 6 ? '' : 'Early on, normal still carries some launch-month prices, so some of these will fade as history builds.';
+  $('lede').textContent = top
+    ? `${st.deals} items under ${st.max_price_gold}g are listed at least ${st.dip_pct}% below normal. Best value right now: ${top.item} at ${gold(top.price_g)}, ${Math.round(top.pct_under)}% under its normal ${gold(top.normal_g)}.`
+    : `No items under ${st.max_price_gold}g are ${st.dip_pct}%+ below normal right now.`;
+  $('foot').textContent = `Realm scan ${fmtTime(st.realm_scan)} · region sale rates ${fmtTime(st.region_scan)}`;
+}
+
+function drawDeals() {
+  const tb = $('deal-rows'); tb.replaceChildren();
+  const rows = D.deals.slice();
+  if (S.sort === 'price_g') rows.sort((a, b) => a.price_g - b.price_g);
+  else if (S.sort !== 'score') rows.sort((a, b) => b[S.sort] - a[S.sort]);
+  if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'empty'; td.textContent = 'No deals right now.'; return; }
+  rows.slice(0, S.n).forEach((r) => {
+    const tr = tb.insertRow();
+    const td = tr.insertCell(), u = safeUrl(r.wowhead);
+    if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.item; td.append(a); } else td.textContent = r.item;
+    cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.normal_g), 'num');
+    cell(tr, Math.round(r.pct_under) + '%', 'num good'); cell(tr, '+' + gold(r.profit_g), 'num');
+    cell(tr, d3.format(',.0f')(r.region_sold_per_day), 'num');
+  });
+}
+
+function mats() { return D.materials.filter((r) => !S.prof || r.profession === S.prof); }
+
+function drawMatTable() {
+  const tb = $('mat-rows'); tb.replaceChildren();
+  mats().forEach((r) => {
+    const tr = tb.insertRow(), p = r.vs_historical_pct;
+    cell(tr, r.item); cell(tr, r.profession);
+    cell(tr, gold(r.market_g), 'num'); cell(tr, r.cheapest_g == null ? 'none listed' : gold(r.cheapest_g), 'num');
+    cell(tr, gold(r.historical_g), 'num');
+    cell(tr, p == null ? '—' : (p > 0 ? '+' : '') + p.toFixed(0) + '%', 'num ' + (p == null ? '' : p < 0 ? 'good' : p > 0 ? 'bad' : ''));
+    cell(tr, d3.format(',.0f')(r.region_sold_per_day), 'num');
+  });
+}
+
+function tipFor(el) { const t = document.createElement('div'); t.className = 'tip'; el.append(t); return t; }
+function showTip(tip, el, ev, text) {
+  const [x, y] = d3.pointer(ev, el);
+  tip.textContent = text; tip.style.display = 'block';
+  tip.style.left = Math.max(0, Math.min(x + 12, el.clientWidth - tip.offsetWidth - 4)) + 'px';
+  tip.style.top = (y + 14) + 'px';
+}
+
+function drawMatChart() {
+  const el = $('mat-chart'); el.replaceChildren();
+  const rows = mats().filter((r) => r.vs_historical_pct != null).sort((a, b) => a.vs_historical_pct - b.vs_historical_pct);
+  if (!rows.length) { el.innerHTML = '<p class="empty">No materials to show.</p>'; return; }
+  const W = el.clientWidth - 34, bh = 18, gap = 4;
+  const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Material price vs historical, percent');
+  const probe = svg.append('g'); let lw = 0;
+  rows.forEach((r) => { lw = Math.max(lw, probe.append('text').text(r.item).node().getComputedTextLength()); });
+  probe.remove();
+  const m = { l: Math.min(lw + 10, W * 0.45), r: 44, t: 6, b: 24 }, H = m.t + m.b + rows.length * (bh + gap);
+  svg.attr('width', W).attr('height', H);
+  const ext = d3.max(rows, (r) => Math.abs(r.vs_historical_pct)) || 10;
+  const x = d3.scaleLinear().domain([-ext, ext]).nice().range([m.l, W - m.r]);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l - m.r) / 70))).tickFormat((v) => v + '%')).selectAll('line,path').attr('stroke', 'var(--line)');
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--muted)');
+  const tip = tipFor(el);
+  rows.forEach((r, i) => {
+    const v = r.vs_historical_pct, y = m.t + i * (bh + gap);
+    svg.append('text').attr('x', m.l - 8).attr('y', y + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(r.item);
+    svg.append('rect').attr('x', Math.min(x(0), x(v))).attr('y', y).attr('width', Math.max(1, Math.abs(x(v) - x(0)))).attr('height', bh)
+      .attr('fill', v < 0 ? 'var(--ok)' : 'var(--bad)')
+      .on('pointermove', (ev) => showTip(tip, el, ev, `${r.item}: ${gold(r.market_g)} now vs ${gold(r.historical_g)} historical`))
+      .on('pointerleave', () => { tip.style.display = 'none'; });
+    svg.append('text').attr('x', v < 0 ? x(v) - 4 : x(v) + 4).attr('y', y + bh / 2).attr('dy', '0.35em').attr('text-anchor', v < 0 ? 'end' : 'start').text((v > 0 ? '+' : '') + v.toFixed(0) + '%');
+  });
+}
+
+function drawHistSelect() {
+  const sel = $('hist-item');
+  const names = Array.from(new Set(D.history.map((r) => r.item))).sort();
+  sel.replaceChildren(...names.map((n) => new Option(n)));
+  if (!names.includes(S.hist)) S.hist = names[0];
+  sel.value = S.hist;
+}
+
+function drawHist() {
+  const el = $('hist-chart'); el.replaceChildren();
+  const pts = D.history.filter((r) => r.item === S.hist).map((r) => ({ t: new Date(r.scan), v: r.market_g, c: r.cheapest_g })).sort((a, b) => a.t - b.t);
+  if (pts.length < 2) {
+    const p = document.createElement('p'); p.className = 'empty';
+    p.textContent = pts.length ? `Only one scan saved so far (${fmtTime(pts[0].t)}): ${S.hist} at ${gold(pts[0].v)}. The line appears after the next scan.` : 'No saved scans for this material yet.';
+    el.append(p); return;
+  }
+  const W = el.clientWidth - 34, H = 260, m = { l: 64, r: 12, t: 10, b: 28 };
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `${S.hist} price over time`);
+  const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.t)).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => Math.max(p.v, p.c || 0)) * 1.1]).nice().range([H - m.b, m.t]);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 100)))).selectAll('line,path').attr('stroke', 'var(--line)');
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(gold)).selectAll('line,path').attr('stroke', 'var(--line)');
+  svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v))).attr('fill', 'none').attr('stroke', 'var(--accent)').attr('stroke-width', 2);
+  svg.selectAll('.c').data(pts.filter((p) => p.c != null)).join('circle').attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.c)).attr('r', 3).attr('fill', 'var(--gold)');
+  const tip = tipFor(el);
+  svg.selectAll('.m').data(pts).join('circle').attr('cx', (p) => x(p.t)).attr('cy', (p) => y(p.v)).attr('r', 4).attr('fill', 'var(--accent)')
+    .on('pointermove', (ev, p) => showTip(tip, el, ev, `${fmtTime(p.t)}: ${gold(p.v)} market${p.c != null ? ', ' + gold(p.c) + ' cheapest' : ''}`))
+    .on('pointerleave', () => { tip.style.display = 'none'; });
+}
+
+function drawAll() { drawHeader(); drawDeals(); drawMatTable(); drawMatChart(); drawHistSelect(); drawHist(); }
+
+$('deal-sort').onchange = (e) => { S.sort = e.target.value; drawDeals(); };
+$('deal-n').onchange = (e) => { S.n = +e.target.value; drawDeals(); };
+$('mat-prof').onchange = (e) => { S.prof = e.target.value; drawMatTable(); drawMatChart(); };
+$('hist-item').onchange = (e) => { S.hist = e.target.value; drawHist(); };
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (D.status) { drawMatChart(); drawHist(); } }, 150); });
+load().catch((e) => { $('lede').textContent = 'Could not load the data: ' + e.message; });
+</script>
+</body>
+</html>
