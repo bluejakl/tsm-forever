@@ -29,6 +29,7 @@ jobs:
       - name: Collect and analyze
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_RAW_WEBHOOK: ${{ secrets.DISCORD_RAW_WEBHOOK }}
           TEST_PING: ${{ inputs.test_ping }}
         run: python collector/collect.py
       - name: Commit new data
