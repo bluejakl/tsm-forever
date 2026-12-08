@@ -1,0 +1,15 @@
+{
+  "realm_url": "https://public-data.tradeskillmaster.com/forever/us/realm/roleplay-horde/items.csv",
+  "region_url": "https://public-data.tradeskillmaster.com/forever/us/region/items.csv",
+  "history_days": 14,
+  "min_snapshots_for_norm": 6,
+  "dip_pct": 25,
+  "max_price_gold": 10,
+  "min_region_sold_per_day": 3,
+  "min_region_sale_rate": 0.2,
+  "rise_pct_24h": 20,
+  "spike_pct": 40,
+  "max_alerts_per_section": 10,
+  "watchlist": [],
+  "min_profit_silver": 10
+}

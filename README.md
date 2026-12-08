@@ -1,1 +1,13 @@
 # tsm-forever
+
+Hourly price tracker for WoW Forever (US, RP Horde), built on TradeSkillMaster's free public price files.
+
+- Data: https://public-data.tradeskillmaster.com/forever/us/realm/roleplay-horde/items.csv (realm, updates every few hours) and https://public-data.tradeskillmaster.com/forever/us/region/items.csv (region sale rates, daily). Docs: https://support.tradeskillmaster.com/en_US/api-documentation/tsm-public-web-api
+- `collector/collect.py` runs hourly in GitHub Actions. It saves a snapshot only when TSM has a new scan, then runs the analyzer.
+- `collector/analyze.py` compares the newest scan with saved history and flags:
+  - **Deals**: cheapest listing at least `dip_pct` under the normal price.
+  - **Rising**: market value up `rise_pct_24h` over about a day.
+  - **Big moves**: changes of `spike_pct` or more since the last scan.
+- It only looks at items that sell regularly in the region and cost under `max_price_gold`. Until about 6 scans are saved, "normal" uses TSM's own market/historical values; after that it uses our own history.
+- Output: `reports/latest.md` (full list) and Discord alerts for new signals (needs the `DISCORD_WEBHOOK` repo secret).
+- Settings: `config.json`. Prices in the data are in copper (10,000 copper = 1 gold).
