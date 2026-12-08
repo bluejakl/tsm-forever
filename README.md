@@ -10,4 +10,6 @@ Hourly price tracker for WoW Forever (US, RP Horde), built on TradeSkillMaster's
   - **Big moves**: changes of `spike_pct` or more since the last scan.
 - It only looks at items that sell regularly in the region and cost under `max_price_gold`. Until about 6 scans are saved, "normal" uses TSM's own market/historical values; after that it uses our own history.
 - Output: `reports/latest.md` (full list) and Discord alerts for new signals (needs the `DISCORD_WEBHOOK` repo secret).
+- Dashboard: https://bluejakl.github.io/tsm-forever/ (`site/index.html`), rebuilt and published to GitHub Pages after each new scan.
+- Claude skill: `.claude/skills/tsm-forever/SKILL.md` tells Claude where the data lives and how to answer price questions. Upload the packaged `.skill` to Claude to use it in chat.
 - Settings: `config.json`. Prices in the data are in copper (10,000 copper = 1 gold).
