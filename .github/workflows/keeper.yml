@@ -1,0 +1,49 @@
+name: Keeper
+
+# GitHub's cron is best-effort: "If the load is sufficiently high enough, some queued jobs may
+# be dropped" (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+# This workflow does not depend on it. One run stays up for about 5h 15m, starts the collector
+# every 20 minutes, then starts its own next run before it ends. Jobs on GitHub-hosted runners
+# can run up to 6 hours (https://docs.github.com/en/actions/reference/limits), a workflow_dispatch
+# sent with GITHUB_TOKEN always creates a run (https://docs.github.com/en/actions/concepts/security/github_token),
+# and standard runners are free for public repos
+# (https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+#
+# Only one keeper ever runs: the next one waits as "pending" until the current one finishes.
+# To stop it for good, disable this workflow in the Actions tab (cancelling one run does not
+# start the next, but the 6-hourly schedule below would restart it).
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */6 * * *"   # restarts the chain if it ever breaks; harmless while it runs
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start the collector every 20 minutes
+        run: |
+          end=$((SECONDS + 315 * 60))
+          while [ "$SECONDS" -lt "$end" ]; do
+            if gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/collect.yml/dispatches" -f ref=main; then
+              echo "$(date -u +%FT%TZ) started collector"
+            else
+              echo "::warning::$(date -u +%FT%TZ) could not start collector"
+            fi
+            sleep 1200
+          done
+      - name: Start the next keeper
+        if: ${{ !cancelled() }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/keeper.yml/dispatches" -f ref=main

@@ -2,7 +2,7 @@ name: Collect TSM prices
 
 on:
   schedule:
-    - cron: "24,54 * * * *"   # twice an hour (at :24 and :54 UTC), so one skipped slot does not matter
+    - cron: "24,54 * * * *"   # backup only; the Keeper workflow starts this every 20 minutes
   workflow_dispatch:        # "Run workflow" button for manual runs
     inputs:
       test_ping:

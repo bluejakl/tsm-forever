@@ -71,7 +71,7 @@ The human-friendly dashboard is https://bluejakl.github.io/tsm-forever/ (rebuilt
 ## Changing the tracker
 
 The tracker itself is in the same repo:
-- `collector/collect.py` runs hourly in GitHub Actions (`.github/workflows/collect.yml`), saves new scans and posts to Discord.
+- `collector/collect.py` runs every 20 minutes in GitHub Actions (`.github/workflows/collect.yml`, started by `.github/workflows/keeper.yml`, a self-restarting loop, because GitHub's cron can drop runs), saves new scans and posts to Discord.
 - `collector/analyze.py` finds deals, rising prices and big moves.
 - `collector/dashboard_data.py` builds `dashboard/*.json`; `collector/profit.py` does the crafting, disenchant and vendor-flip math.
 - `collector/auctionator_saved.py <Auctionator.lua>` imports an Auctionator scan (price database only); newest scan wins.

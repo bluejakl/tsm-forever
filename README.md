@@ -3,7 +3,7 @@
 Hourly price tracker for WoW Forever (US, RP Horde), built on TradeSkillMaster's free public price files.
 
 - Data: https://public-data.tradeskillmaster.com/forever/us/realm/roleplay-horde/items.csv (realm, updates every few hours) and https://public-data.tradeskillmaster.com/forever/us/region/items.csv (region sale rates, daily). Docs: https://support.tradeskillmaster.com/en_US/api-documentation/tsm-public-web-api
-- `collector/collect.py` runs twice an hour in GitHub Actions. It saves a snapshot only when TSM has a new scan, then runs the analyzer.
+- `collector/collect.py` runs every 20 minutes in GitHub Actions. `.github/workflows/keeper.yml` starts it: GitHub's own cron can drop runs, so the keeper stays up about 5h 15m at a time and starts its own next run (the cron in `collect.yml` is a backup). It saves a snapshot only when TSM has a new scan, then runs the analyzer. To pause everything, disable the Keeper workflow in the Actions tab.
 - `collector/analyze.py` compares the newest scan with saved history and flags:
   - **Deals**: cheapest listing at least `dip_pct` under the normal price.
   - **Rising**: market value up `rise_pct_24h` over about a day.
