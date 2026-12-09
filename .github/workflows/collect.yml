@@ -2,7 +2,7 @@ name: Collect TSM prices
 
 on:
   schedule:
-    - cron: "23,53 * * * *"   # twice an hour (at :23 and :53 UTC), so one skipped slot does not matter
+    - cron: "24,54 * * * *"   # twice an hour (at :23 and :53 UTC), so one skipped slot does not matter
   workflow_dispatch:        # "Run workflow" button for manual runs
     inputs:
       test_ping:
