@@ -107,9 +107,42 @@
     <div class="card chart" id="hist-chart"></div>
   </section>
 
+  <section>
+    <h2>Crafting profit</h2>
+    <p class="sub">Every recipe your characters know (from your TSM addon data): materials at market value vs. selling the result (after the 5% AH cut) or disenchanting it. "Best" picks the better of the two. Disenchant values are estimates.</p>
+    <div class="controls">
+      <label for="craft-prof">Profession</label>
+      <select id="craft-prof"><option value="">All</option></select>
+      <label for="craft-filter">Show</label>
+      <select id="craft-filter"><option value="profit">Profitable only</option><option value="all">All recipes</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Recipe</th><th>Profession</th><th>Who</th><th class="num">Materials</th><th class="num">Sell</th><th class="num">Disenchant</th><th>Best</th><th class="num">Profit</th><th class="num">Sold/day (region)</th></tr></thead>
+      <tbody id="craft-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Disenchant flips</h2>
+    <p class="sub">Gear listed for less than its expected disenchant value. Buy it, have an enchanter disenchant it, and sell the materials. Values are averages from the Forever disenchanting table, so any single disenchant can come out higher or lower.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Disenchants for</th><th class="num">Profit</th><th class="num">Req. level</th><th>Type</th></tr></thead>
+      <tbody id="de-rows"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Vendor flips</h2>
+    <p class="sub">Items listed for less than a vendor pays. Buy and sell straight to any vendor, no risk.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Vendor pays</th><th class="num">Profit each</th></tr></thead>
+      <tbody id="vendor-rows"></tbody>
+    </table></div>
+  </section>
+
   <details>
     <summary>How these numbers are made</summary>
-    <p>Prices come from TradeSkillMaster's free public files for WoW Forever (US, RP Horde auction house). A GitHub job checks hourly, saves each new scan, and rebuilds this page. "Sold/day (region)" is TSM's estimate across all US Forever realms, so read it as demand, not what our AH alone will move. Until 6 scans are saved, "normal" is the lower of TSM's market and historical values; after that it is the median of our own saved scans.</p>
+    <p>Prices come from TradeSkillMaster's free public files for WoW Forever (US, RP Horde auction house). A GitHub job checks hourly, saves each new scan, and rebuilds this page. "Sold/day (region)" is TSM's estimate across all US Forever realms, so read it as demand, not what our AH alone will move. Until 6 scans are saved, "normal" is the lower of TSM's market and historical values; after that it is the median of our own saved scans. Recipes and item details (level, quality, vendor price) come from our TSM addon data; disenchant values use the table at <a href="https://www.wow-professions.com/forever/disenchanting-guide">wow-professions.com</a>.</p>
     <p>Code and data: <a href="https://github.com/bluejakl/tsm-forever">github.com/bluejakl/tsm-forever</a>. Prices: <a href="https://tradeskillmaster.com/public-data">tradeskillmaster.com/public-data</a>.</p>
   </details>
   <footer id="foot"></footer>
@@ -117,7 +150,7 @@
 
 <script src="d3.min.js"></script>
 <script>
-const S = { sort: 'score', n: 25, prof: '', hist: 'Thorium Bar' };
+const S = { sort: 'score', n: 25, prof: '', hist: 'Thorium Bar', cprof: '', cfilter: 'profit' };
 let D = {};
 const $ = (id) => document.getElementById(id);
 const gold = (g) => {
@@ -132,9 +165,9 @@ const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//.test(u)) ? u : nu
 const cell = (tr, text, cls) => { const td = tr.insertCell(); td.textContent = text; if (cls) td.className = cls; return td; };
 
 async function load() {
-  const names = ['status', 'deals', 'materials', 'history'];
-  const res = await Promise.all(names.map((n) => fetch(`data/${n}.json`, { cache: 'no-store' }).then((r) => r.json())));
-  names.forEach((n, i) => { D[n] = res[i].rows; });
+  const names = ['status', 'deals', 'materials', 'history', 'crafting', 'de_flips', 'vendor_flips'];
+  const res = await Promise.all(names.map((n) => fetch(`data/${n}.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] }))));
+  names.forEach((n, i) => { D[n] = res[i].rows || []; });
   drawAll();
 }
 
@@ -248,11 +281,63 @@ function drawHist() {
     .on('pointerleave', () => { tip.style.display = 'none'; });
 }
 
-function drawAll() { drawHeader(); drawDeals(); drawMatTable(); drawMatChart(); drawHistSelect(); drawHist(); }
+const link = (tr, name, url) => {
+  const td = tr.insertCell(), u = safeUrl(url);
+  if (u) { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name; td.append(a); } else td.textContent = name;
+};
+const emptyRow = (tb, cols, text) => { const td = tb.insertRow().insertCell(); td.colSpan = cols; td.className = 'empty'; td.textContent = text; };
+
+function drawCraftSelect() {
+  const sel = $('craft-prof');
+  const profs = Array.from(new Set(D.crafting.map((r) => r.profession))).sort();
+  sel.replaceChildren(new Option('All', ''), ...profs.map((p) => new Option(p, p)));
+  sel.value = S.cprof;
+}
+
+function drawCrafting() {
+  const tb = $('craft-rows'); tb.replaceChildren();
+  let rows = D.crafting.filter((r) => !S.cprof || r.profession === S.cprof);
+  if (S.cfilter === 'profit') rows = rows.filter((r) => r.profit_g > 0);
+  if (!D.crafting.length) return emptyRow(tb, 9, 'No recipe data yet.');
+  if (!rows.length) return emptyRow(tb, 9, 'Nothing profitable right now with these filters.');
+  rows.forEach((r) => {
+    const tr = tb.insertRow();
+    link(tr, r.recipe + (r.makes > 1 ? ` (×${r.makes})` : ''), r.wowhead);
+    cell(tr, r.profession); cell(tr, r.owner === 'justin' ? 'Justin' : r.owner === 'candy' ? 'Candy' : r.owner);
+    cell(tr, r.mat_cost_g == null ? 'missing: ' + r.missing_prices : gold(r.mat_cost_g), 'num');
+    cell(tr, gold(r.sell_g), 'num'); cell(tr, gold(r.de_g), 'num');
+    cell(tr, r.best === 'disenchant' ? 'Disenchant' : r.best === 'sell' ? 'Sell' : '—');
+    const p = r.profit_g;
+    cell(tr, p == null ? '—' : (p >= 0 ? '+' : '−') + gold(Math.abs(p)), 'num ' + (p == null ? '' : p > 0 ? 'good' : 'bad'));
+    cell(tr, d3.format(',.0f')(r.region_sold_per_day), 'num');
+  });
+}
+
+function drawFlips() {
+  const de = $('de-rows'); de.replaceChildren();
+  if (!D.de_flips.length) emptyRow(de, 6, 'No disenchant flips right now.');
+  D.de_flips.slice(0, 50).forEach((r) => {
+    const tr = de.insertRow();
+    link(tr, r.item, r.wowhead);
+    cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.de_value_g), 'num'); cell(tr, '+' + gold(r.profit_g), 'num good');
+    cell(tr, r.required_level, 'num'); cell(tr, `${r.quality} ${r.type}`);
+  });
+  const vf = $('vendor-rows'); vf.replaceChildren();
+  if (!D.vendor_flips.length) emptyRow(vf, 4, 'No vendor flips right now.');
+  D.vendor_flips.slice(0, 50).forEach((r) => {
+    const tr = vf.insertRow();
+    link(tr, r.item, r.wowhead);
+    cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.vendor_g), 'num'); cell(tr, '+' + gold(r.profit_g), 'num good');
+  });
+}
+
+function drawAll() { drawHeader(); drawDeals(); drawMatTable(); drawMatChart(); drawHistSelect(); drawHist(); drawCraftSelect(); drawCrafting(); drawFlips(); }
 
 $('deal-sort').onchange = (e) => { S.sort = e.target.value; drawDeals(); };
 $('deal-n').onchange = (e) => { S.n = +e.target.value; drawDeals(); };
 $('mat-prof').onchange = (e) => { S.prof = e.target.value; drawMatTable(); drawMatChart(); };
+$('craft-prof').onchange = (e) => { S.cprof = e.target.value; drawCrafting(); };
+$('craft-filter').onchange = (e) => { S.cfilter = e.target.value; drawCrafting(); };
 $('hist-item').onchange = (e) => { S.hist = e.target.value; drawHist(); };
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (D.status) { drawMatChart(); drawHist(); } }, 150); });
 load().catch((e) => { $('lede').textContent = 'Could not load the data: ' + e.message; });

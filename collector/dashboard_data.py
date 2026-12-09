@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyze  # noqa: E402
+import profit  # noqa: E402
 
 ROOT = analyze.ROOT
 OUT = os.path.join(ROOT, "dashboard")
@@ -94,6 +95,14 @@ def main():
                                  "profession": group, "market_g": g(rows[k][0]),
                                  "cheapest_g": g(rows[k][1]) if rows[k][1] else None})
     write("materials.json", mats, src)
+
+    meta = profit.load_meta()
+    prices = profit.Prices(latest, names, meta)
+    flip_min = cfg.get("min_flip_profit_silver", 10) * 100
+    src2 = src + "; recipes and item details from TSM SavedVariables (collector/tsm_saved.py); disenchant table from https://www.wow-professions.com/forever/disenchanting-guide"
+    write("crafting.json", profit.crafting_rows(prices, meta, region), src2)
+    write("de_flips.json", profit.de_flip_rows(latest, names, meta, prices, flip_min)[:150], src2)
+    write("vendor_flips.json", profit.vendor_flip_rows(latest, names, meta, flip_min)[:150], src2)
     write("history.json", hist, src)
     print(f"Wrote dashboard data: {len(deals)} deals, {len(mats)} materials, {len(hist)} history points.")
 

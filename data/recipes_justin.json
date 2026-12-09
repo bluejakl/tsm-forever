@@ -1,0 +1,1259 @@
+{
+ "owner": "justin",
+ "recipes": [
+  {
+   "spell": "c:3326",
+   "name": "Coarse Grinding Stone",
+   "profession": "Blacksmithing",
+   "result_item_id": 3478,
+   "num_result": 1,
+   "mats": {
+    "2836": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2665",
+   "name": "Coarse Sharpening Stone",
+   "profession": "Blacksmithing",
+   "result_item_id": 2863,
+   "num_result": 1,
+   "mats": {
+    "2836": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3116",
+   "name": "Coarse Weightstone",
+   "profession": "Blacksmithing",
+   "result_item_id": 3240,
+   "num_result": 1,
+   "mats": {
+    "2836": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2738",
+   "name": "Copper Axe",
+   "profession": "Blacksmithing",
+   "result_item_id": 2845,
+   "num_result": 1,
+   "mats": {
+    "2589": 2,
+    "2840": 6,
+    "2880": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3293",
+   "name": "Copper Battle Axe",
+   "profession": "Blacksmithing",
+   "result_item_id": 3488,
+   "num_result": 1,
+   "mats": {
+    "2318": 2,
+    "2880": 2,
+    "774": 2,
+    "2840": 12,
+    "3470": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2663",
+   "name": "Copper Bracers",
+   "profession": "Blacksmithing",
+   "result_item_id": 2853,
+   "num_result": 1,
+   "mats": {
+    "2840": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2661",
+   "name": "Copper Chain Belt",
+   "profession": "Blacksmithing",
+   "result_item_id": 2851,
+   "num_result": 1,
+   "mats": {
+    "2840": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3319",
+   "name": "Copper Chain Boots",
+   "profession": "Blacksmithing",
+   "result_item_id": 3469,
+   "num_result": 1,
+   "mats": {
+    "2840": 8
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2662",
+   "name": "Copper Chain Pants",
+   "profession": "Blacksmithing",
+   "result_item_id": 2852,
+   "num_result": 1,
+   "mats": {
+    "2840": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9983",
+   "name": "Copper Claymore",
+   "profession": "Blacksmithing",
+   "result_item_id": 7955,
+   "num_result": 1,
+   "mats": {
+    "2840": 10,
+    "3470": 1,
+    "2318": 1,
+    "2880": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:8880",
+   "name": "Copper Dagger",
+   "profession": "Blacksmithing",
+   "result_item_id": 7166,
+   "num_result": 1,
+   "mats": {
+    "2840": 6,
+    "3470": 1,
+    "2318": 1,
+    "2880": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2737",
+   "name": "Copper Mace",
+   "profession": "Blacksmithing",
+   "result_item_id": 2844,
+   "num_result": 1,
+   "mats": {
+    "2589": 2,
+    "2840": 6,
+    "2880": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1245287",
+   "name": "Copper Rod",
+   "profession": "Blacksmithing",
+   "result_item_id": 6217,
+   "num_result": 1,
+   "mats": {
+    "2840": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2739",
+   "name": "Copper Shortsword",
+   "profession": "Blacksmithing",
+   "result_item_id": 2847,
+   "num_result": 1,
+   "mats": {
+    "2589": 2,
+    "2840": 6,
+    "2880": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1252229",
+   "name": "Gemmed Copper Boots",
+   "profession": "Blacksmithing",
+   "result_item_id": 250620,
+   "num_result": 1,
+   "mats": {
+    "818": 2,
+    "774": 2,
+    "2318": 4,
+    "2840": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3325",
+   "name": "Gemmed Copper Gauntlets",
+   "profession": "Blacksmithing",
+   "result_item_id": 3474,
+   "num_result": 1,
+   "mats": {
+    "774": 1,
+    "2840": 8,
+    "818": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1252231",
+   "name": "Glowing Copper Boots",
+   "profession": "Blacksmithing",
+   "result_item_id": 250482,
+   "num_result": 1,
+   "mats": {
+    "2840": 2,
+    "10938": 4,
+    "2318": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3292",
+   "name": "Heavy Copper Broadsword",
+   "profession": "Blacksmithing",
+   "result_item_id": 3487,
+   "num_result": 1,
+   "mats": {
+    "818": 2,
+    "2840": 14,
+    "2319": 2,
+    "2880": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7408",
+   "name": "Heavy Copper Maul",
+   "profession": "Blacksmithing",
+   "result_item_id": 6214,
+   "num_result": 1,
+   "mats": {
+    "2840": 12,
+    "2318": 2,
+    "2880": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7817",
+   "name": "Rough Bronze Boots",
+   "profession": "Blacksmithing",
+   "result_item_id": 6350,
+   "num_result": 1,
+   "mats": {
+    "2841": 6,
+    "3470": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2668",
+   "name": "Rough Bronze Leggings",
+   "profession": "Blacksmithing",
+   "result_item_id": 2865,
+   "num_result": 1,
+   "mats": {
+    "2841": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3328",
+   "name": "Rough Bronze Shoulders",
+   "profession": "Blacksmithing",
+   "result_item_id": 3480,
+   "num_result": 1,
+   "mats": {
+    "1210": 1,
+    "2841": 5,
+    "3478": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:12260",
+   "name": "Rough Copper Vest",
+   "profession": "Blacksmithing",
+   "result_item_id": 10421,
+   "num_result": 1,
+   "mats": {
+    "2840": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3320",
+   "name": "Rough Grinding Stone",
+   "profession": "Blacksmithing",
+   "result_item_id": 3470,
+   "num_result": 1,
+   "mats": {
+    "2835": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2660",
+   "name": "Rough Sharpening Stone",
+   "profession": "Blacksmithing",
+   "result_item_id": 2862,
+   "num_result": 1,
+   "mats": {
+    "2835": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3115",
+   "name": "Rough Weightstone",
+   "profession": "Blacksmithing",
+   "result_item_id": 3239,
+   "num_result": 1,
+   "mats": {
+    "2835": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2666",
+   "name": "Runed Copper Belt",
+   "profession": "Blacksmithing",
+   "result_item_id": 2857,
+   "num_result": 1,
+   "mats": {
+    "2840": 10
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2664",
+   "name": "Runed Copper Bracers",
+   "profession": "Blacksmithing",
+   "result_item_id": 2854,
+   "num_result": 1,
+   "mats": {
+    "2840": 10,
+    "3470": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2667",
+   "name": "Runed Copper Breastplate",
+   "profession": "Blacksmithing",
+   "result_item_id": 2864,
+   "num_result": 1,
+   "mats": {
+    "1210": 1,
+    "2840": 12,
+    "3470": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3323",
+   "name": "Runed Copper Gauntlets",
+   "profession": "Blacksmithing",
+   "result_item_id": 3472,
+   "num_result": 1,
+   "mats": {
+    "3470": 2,
+    "2840": 8
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3324",
+   "name": "Runed Copper Pants",
+   "profession": "Blacksmithing",
+   "result_item_id": 3473,
+   "num_result": 1,
+   "mats": {
+    "2840": 8,
+    "2320": 3,
+    "3470": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1230171",
+   "name": "Sharpening Wheel",
+   "profession": "Blacksmithing",
+   "result_item_id": 279944,
+   "num_result": 1,
+   "mats": {
+    "2835": 1,
+    "2840": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7818",
+   "name": "Silver Rod",
+   "profession": "Blacksmithing",
+   "result_item_id": 6338,
+   "num_result": 1,
+   "mats": {
+    "2842": 1,
+    "3470": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:19666",
+   "name": "Silver Skeleton Key",
+   "profession": "Blacksmithing",
+   "result_item_id": 15869,
+   "num_result": 2,
+   "mats": {
+    "2842": 1,
+    "3470": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1252230",
+   "name": "Strange Copper Boots",
+   "profession": "Blacksmithing",
+   "result_item_id": 250621,
+   "num_result": 1,
+   "mats": {
+    "2840": 2,
+    "2318": 2,
+    "10940": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3294",
+   "name": "Thick War Axe",
+   "profession": "Blacksmithing",
+   "result_item_id": 3489,
+   "num_result": 1,
+   "mats": {
+    "2318": 2,
+    "2880": 2,
+    "2840": 10,
+    "2842": 2,
+    "3470": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1229737",
+   "name": "Basic Campfire Kit",
+   "profession": "Cooking",
+   "result_item_id": 279981,
+   "num_result": 1,
+   "mats": {
+    "4470": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7751",
+   "name": "Brilliant Smallfish",
+   "profession": "Cooking",
+   "result_item_id": 6290,
+   "num_result": 1,
+   "mats": {
+    "6291": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2538",
+   "name": "Charred Wolf Meat",
+   "profession": "Cooking",
+   "result_item_id": 2679,
+   "num_result": 1,
+   "mats": {
+    "2672": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:8604",
+   "name": "Herb Baked Egg",
+   "profession": "Cooking",
+   "result_item_id": 6888,
+   "num_result": 1,
+   "mats": {
+    "6889": 1,
+    "2678": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2540",
+   "name": "Roasted Boar Meat",
+   "profession": "Cooking",
+   "result_item_id": 2681,
+   "num_result": 1,
+   "mats": {
+    "769": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7752",
+   "name": "Slitherskin Mackerel",
+   "profession": "Cooking",
+   "result_item_id": 787,
+   "num_result": 1,
+   "mats": {
+    "6303": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2539",
+   "name": "Spiced Wolf Meat",
+   "profession": "Cooking",
+   "result_item_id": 2680,
+   "num_result": 1,
+   "mats": {
+    "2672": 1,
+    "2678": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1255146",
+   "name": "Black Whelp Slippers",
+   "profession": "Leatherworking",
+   "result_item_id": 252424,
+   "num_result": 1,
+   "mats": {
+    "4231": 2,
+    "2318": 12,
+    "7286": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1229432",
+   "name": "Camp Tent",
+   "profession": "Leatherworking",
+   "result_item_id": 279978,
+   "num_result": 1,
+   "mats": {
+    "2318": 5
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3818",
+   "name": "Cured Heavy Hide",
+   "profession": "Leatherworking",
+   "result_item_id": 4236,
+   "num_result": 1,
+   "mats": {
+    "4235": 1,
+    "4289": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3816",
+   "name": "Cured Light Hide",
+   "profession": "Leatherworking",
+   "result_item_id": 4231,
+   "num_result": 1,
+   "mats": {
+    "4289": 1,
+    "783": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3817",
+   "name": "Cured Medium Hide",
+   "profession": "Leatherworking",
+   "result_item_id": 4233,
+   "num_result": 1,
+   "mats": {
+    "4289": 1,
+    "4232": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3766",
+   "name": "Dark Leather Belt",
+   "profession": "Leatherworking",
+   "result_item_id": 4249,
+   "num_result": 1,
+   "mats": {
+    "4340": 1,
+    "2321": 2,
+    "4246": 1,
+    "4233": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1255145",
+   "name": "Dark Leather Boots",
+   "profession": "Leatherworking",
+   "result_item_id": 252425,
+   "num_result": 1,
+   "mats": {
+    "4340": 1,
+    "2318": 24,
+    "4231": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2168",
+   "name": "Dark Leather Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 2316,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "2319": 8,
+    "4340": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7135",
+   "name": "Dark Leather Pants",
+   "profession": "Leatherworking",
+   "result_item_id": 5961,
+   "num_result": 1,
+   "mats": {
+    "4340": 1,
+    "2319": 12,
+    "2321": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7953",
+   "name": "Deviate Scale Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 6466,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "4231": 1,
+    "6470": 8
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7954",
+   "name": "Deviate Scale Gloves",
+   "profession": "Leatherworking",
+   "result_item_id": 6467,
+   "num_result": 1,
+   "mats": {
+    "2321": 2,
+    "6470": 6,
+    "6471": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2161",
+   "name": "Embossed Leather Boots",
+   "profession": "Leatherworking",
+   "result_item_id": 2309,
+   "num_result": 1,
+   "mats": {
+    "2318": 8,
+    "2320": 5
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2162",
+   "name": "Embossed Leather Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 2310,
+   "num_result": 1,
+   "mats": {
+    "2318": 5,
+    "2320": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3756",
+   "name": "Embossed Leather Gloves",
+   "profession": "Leatherworking",
+   "result_item_id": 4239,
+   "num_result": 1,
+   "mats": {
+    "2318": 3,
+    "2320": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3759",
+   "name": "Embossed Leather Pants",
+   "profession": "Leatherworking",
+   "result_item_id": 4242,
+   "num_result": 1,
+   "mats": {
+    "2320": 2,
+    "4231": 1,
+    "2318": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2160",
+   "name": "Embossed Leather Vest",
+   "profession": "Leatherworking",
+   "result_item_id": 2300,
+   "num_result": 1,
+   "mats": {
+    "2318": 8,
+    "2320": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3763",
+   "name": "Fine Leather Belt",
+   "profession": "Leatherworking",
+   "result_item_id": 4246,
+   "num_result": 1,
+   "mats": {
+    "2318": 6,
+    "2320": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2159",
+   "name": "Fine Leather Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 2308,
+   "num_result": 1,
+   "mats": {
+    "2321": 2,
+    "2318": 10
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3761",
+   "name": "Fine Leather Tunic",
+   "profession": "Leatherworking",
+   "result_item_id": 4243,
+   "num_result": 1,
+   "mats": {
+    "2318": 6,
+    "4231": 3,
+    "2320": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2167",
+   "name": "Gray Leather Boots",
+   "profession": "Leatherworking",
+   "result_item_id": 2315,
+   "num_result": 1,
+   "mats": {
+    "2321": 2,
+    "2319": 4,
+    "4340": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3753",
+   "name": "Handstitched Leather Belt",
+   "profession": "Leatherworking",
+   "result_item_id": 4237,
+   "num_result": 1,
+   "mats": {
+    "2318": 6,
+    "2320": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2149",
+   "name": "Handstitched Leather Boots",
+   "profession": "Leatherworking",
+   "result_item_id": 2302,
+   "num_result": 1,
+   "mats": {
+    "2318": 2,
+    "2320": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9059",
+   "name": "Handstitched Leather Bracers",
+   "profession": "Leatherworking",
+   "result_item_id": 7277,
+   "num_result": 1,
+   "mats": {
+    "2318": 2,
+    "2320": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9058",
+   "name": "Handstitched Leather Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 7276,
+   "num_result": 1,
+   "mats": {
+    "2318": 2,
+    "2320": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2153",
+   "name": "Handstitched Leather Pants",
+   "profession": "Leatherworking",
+   "result_item_id": 2303,
+   "num_result": 1,
+   "mats": {
+    "2320": 1,
+    "2318": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:7126",
+   "name": "Handstitched Leather Vest",
+   "profession": "Leatherworking",
+   "result_item_id": 5957,
+   "num_result": 1,
+   "mats": {
+    "2318": 3,
+    "2320": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3780",
+   "name": "Heavy Armor Kit",
+   "profession": "Leatherworking",
+   "result_item_id": 4265,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "4234": 5
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:20649",
+   "name": "Heavy Leather",
+   "profession": "Leatherworking",
+   "result_item_id": 4234,
+   "num_result": 1,
+   "mats": {
+    "2319": 5
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9194",
+   "name": "Heavy Leather Ammo Pouch",
+   "profession": "Leatherworking",
+   "result_item_id": 7372,
+   "num_result": 1,
+   "mats": {
+    "4234": 8,
+    "2321": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9193",
+   "name": "Heavy Quiver",
+   "profession": "Leatherworking",
+   "result_item_id": 7371,
+   "num_result": 1,
+   "mats": {
+    "4234": 8,
+    "2321": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3760",
+   "name": "Hillman's Cloak",
+   "profession": "Leatherworking",
+   "result_item_id": 3719,
+   "num_result": 1,
+   "mats": {
+    "2321": 2,
+    "4234": 5
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3764",
+   "name": "Hillman's Leather Gloves",
+   "profession": "Leatherworking",
+   "result_item_id": 4247,
+   "num_result": 1,
+   "mats": {
+    "2321": 4,
+    "2319": 14
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2152",
+   "name": "Light Armor Kit",
+   "profession": "Leatherworking",
+   "result_item_id": 2304,
+   "num_result": 1,
+   "mats": {
+    "2318": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2881",
+   "name": "Light Leather",
+   "profession": "Leatherworking",
+   "result_item_id": 2318,
+   "num_result": 1,
+   "mats": {
+    "2934": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9065",
+   "name": "Light Leather Bracers",
+   "profession": "Leatherworking",
+   "result_item_id": 7281,
+   "num_result": 1,
+   "mats": {
+    "2318": 6,
+    "2320": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9068",
+   "name": "Light Leather Pants",
+   "profession": "Leatherworking",
+   "result_item_id": 7282,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "4231": 1,
+    "2318": 10
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9060",
+   "name": "Light Leather Quiver",
+   "profession": "Leatherworking",
+   "result_item_id": 7278,
+   "num_result": 1,
+   "mats": {
+    "2318": 4,
+    "2320": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1302604",
+   "name": "Light Leather Reagent Bag",
+   "profession": "Leatherworking",
+   "result_item_id": 277715,
+   "num_result": 1,
+   "mats": {
+    "4231": 1,
+    "2318": 8,
+    "2320": 3
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2165",
+   "name": "Medium Armor Kit",
+   "profession": "Leatherworking",
+   "result_item_id": 2313,
+   "num_result": 1,
+   "mats": {
+    "2319": 4,
+    "2320": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:20648",
+   "name": "Medium Leather",
+   "profession": "Leatherworking",
+   "result_item_id": 2319,
+   "num_result": 1,
+   "mats": {
+    "2318": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1255143",
+   "name": "Moonglow Boots",
+   "profession": "Leatherworking",
+   "result_item_id": 252427,
+   "num_result": 1,
+   "mats": {
+    "5498": 1,
+    "2318": 12,
+    "4231": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:6702",
+   "name": "Murloc Scale Belt",
+   "profession": "Leatherworking",
+   "result_item_id": 5780,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "5784": 8,
+    "2318": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:6703",
+   "name": "Murloc Scale Breastplate",
+   "profession": "Leatherworking",
+   "result_item_id": 5781,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "5784": 12,
+    "4231": 1,
+    "2318": 8
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1255144",
+   "name": "Murloc Scale Shoes",
+   "profession": "Leatherworking",
+   "result_item_id": 252426,
+   "num_result": 1,
+   "mats": {
+    "5784": 4,
+    "4231": 2,
+    "2318": 12
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9074",
+   "name": "Nimble Leather Gloves",
+   "profession": "Leatherworking",
+   "result_item_id": 7285,
+   "num_result": 1,
+   "mats": {
+    "2321": 1,
+    "2457": 1,
+    "2319": 6
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:9062",
+   "name": "Small Leather Ammo Pouch",
+   "profession": "Leatherworking",
+   "result_item_id": 7279,
+   "num_result": 1,
+   "mats": {
+    "2318": 3,
+    "2320": 4
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3770",
+   "name": "Toughened Leather Gloves",
+   "profession": "Leatherworking",
+   "result_item_id": 4253,
+   "num_result": 1,
+   "mats": {
+    "2321": 2,
+    "3182": 2,
+    "3389": 2,
+    "2319": 4,
+    "4233": 2
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2659",
+   "name": "Bronze Bar",
+   "profession": "Mining",
+   "result_item_id": 2841,
+   "num_result": 2,
+   "mats": {
+    "3576": 1,
+    "2840": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2657",
+   "name": "Copper Bar",
+   "profession": "Mining",
+   "result_item_id": 2840,
+   "num_result": 1,
+   "mats": {
+    "2770": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:1230161",
+   "name": "Lodestone",
+   "profession": "Mining",
+   "result_item_id": 279960,
+   "num_result": 1,
+   "mats": {
+    "2840": 1,
+    "2835": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:2658",
+   "name": "Silver Bar",
+   "profession": "Mining",
+   "result_item_id": 2842,
+   "num_result": 1,
+   "mats": {
+    "2775": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  },
+  {
+   "spell": "c:3304",
+   "name": "Tin Bar",
+   "profession": "Mining",
+   "result_item_id": 3576,
+   "num_result": 1,
+   "mats": {
+    "2771": 1
+   },
+   "known_by_characters": 1,
+   "realm": "Horde - Roleplay"
+  }
+ ]
+}

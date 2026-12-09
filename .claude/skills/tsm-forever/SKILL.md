@@ -21,6 +21,11 @@ Repo: https://github.com/bluejakl/tsm-forever (branch `main`). Read files throug
 | `dashboard/deals.json` | Current deals: item, item_id, price_g (cheapest listing), normal_g, pct_under, profit_g, region_sold_per_day, normal_from, wowhead link. Sorted best value first |
 | `dashboard/materials.json` | ~43 profession materials (Blacksmithing, Mining, Tailoring, Enchanting, gems/elementals): market_g, cheapest_g, historical_g, vs_historical_pct, region_sold_per_day |
 | `dashboard/history.json` | Every saved scan's market_g and cheapest_g for those materials (for trends) |
+| `dashboard/crafting.json` | Every recipe Justin's (and later Candy's) characters know: recipe, profession, owner, makes, mat_cost_g, sell_g (after 5% AH cut), de_g (expected disenchant value), best ("sell" or "disenchant"), profit_g, region_sold_per_day, price_basis, missing_prices. Sorted most profitable first |
+| `dashboard/de_flips.json` | AH gear listed below its expected disenchant value: item, price_g, de_value_g, profit_g, required_level, quality, type |
+| `dashboard/vendor_flips.json` | AH items listed below what a vendor pays: item, price_g, vendor_g, profit_g |
+| `data/recipes_<owner>.json` | Raw recipe lists (materials by itemId) parsed from each player's TSM addon data |
+| `data/item_meta.csv` | Item details from TSM's item cache: itemLevel, minLevel (required level), vendorSell (copper), classId (2 weapon, 4 armor, 7 trade goods), subClassId, quality (1 white, 2 green, 3 blue, 4 purple) |
 | `reports/latest.md` | Full text report of deals, rising items and big moves at the latest scan |
 | `data/items.csv` | itemId → name for every item TSM has seen |
 | `data/region_latest.csv` | Region stats per itemId: marketValue, historical, avgSalePrice, saleRate, soldPerDay (prices in copper) |
@@ -54,7 +59,9 @@ The human-friendly dashboard is https://bluejakl.github.io/tsm-forever/ (rebuilt
    - *"Is X cheap right now?"* Compare its minBuyout and marketValue with its normal (our snapshot median if there are 6+ scans, else historical). Give the % difference and how fast it sells.
    - *"What are the best deals?"* Use `deals.json` (already filtered: under the max price, at least dip_pct under normal, liquid). Lead with the top few, each with price, normal, % under, profit each and sold/day.
    - *"Trends / is X going up?"* Use `history.json` for tracked materials, or read several snapshot files for anything else. Describe the direction and size of the move over the last day and the last week, and how many scans that covers.
-   - *"Craft or sell? Disenchant or sell?"* Material cost (sum of reagent marketValues, or minBuyout if buying now) vs. the crafted item's marketValue minus 5%. For disenchanting, use the expected-material table at https://www.wow-professions.com/forever/disenchanting-guide times current material prices, and say it's an estimate.
+   - *"What should I craft?"* Use `crafting.json`: lead with the most profitable recipes that also sell (region_sold_per_day), and say whether to sell or disenchant the result. Materials are priced at market value; ones not on the AH use an estimated vendor price (price_basis says so).
+   - *"Craft or sell? Disenchant or sell?"* For a known recipe use `crafting.json`. Otherwise: material cost vs. the item's marketValue minus 5%, and for disenchanting the expected-material table at https://www.wow-professions.com/forever/disenchanting-guide (keyed by required level from `item_meta.csv`) times current material prices. Always say disenchant values are estimates.
+   - *"Any flips?"* `de_flips.json` (buy, disenchant, sell the mats) and `vendor_flips.json` (buy, sell to a vendor: no risk).
    - *"What should I farm / sell my mats?"* Rank by marketValue × soldPerDay so slow sellers don't win on price alone.
 4. **Show your sources**: link the raw files or TSM URLs you used, and Wowhead links for items (`https://www.wowhead.com/forever/item=<itemId>`).
 5. **Flag guesses.** Predictions (like "prices will spike on raid night") are speculation: say so. Never invent prices, recipes or drop info. If data is missing or stale (latest scan more than ~6 hours old), say so.
@@ -64,7 +71,8 @@ The human-friendly dashboard is https://bluejakl.github.io/tsm-forever/ (rebuilt
 The tracker itself is in the same repo:
 - `collector/collect.py` runs hourly in GitHub Actions (`.github/workflows/collect.yml`), saves new scans and posts to Discord.
 - `collector/analyze.py` finds deals, rising prices and big moves.
-- `collector/dashboard_data.py` builds `dashboard/*.json`.
+- `collector/dashboard_data.py` builds `dashboard/*.json`; `collector/profit.py` does the crafting, disenchant and vendor-flip math.
+- `collector/tsm_saved.py <TradeSkillMaster.lua> <owner>` refreshes `data/recipes_<owner>.json` and `data/item_meta.csv` from a player's TSM addon file (found at `World of Warcraft\_forever_\WTF\Account\<ACCOUNT>\SavedVariables\TradeSkillMaster.lua`). It keeps only recipes and item details, never character names, gold or mail. Never commit the .lua file itself: the repo is public.
 - `site/index.html` is the dashboard page.
 
 Alert thresholds and the watchlist are in `config.json`. Only Justin changes the repo. If Candy asks for a change, tell her to pass it to Justin. In a chat with no repo access, describe the change rather than claiming to have made it. Never ask anyone to paste Discord webhook URLs or other secrets into chat; those live in the repo's GitHub secrets.

@@ -122,6 +122,12 @@ def find_signals(cfg, snaps, region, names):
 
 def line(d):
     link = f"[{d['name']}](<{WOWHEAD.format(d['id'])}>)"
+    if d["kind"] == "deflip":
+        return (f"✨ {link}: {gold(d['price_g'] * 10000)} on the AH, disenchants for about "
+                f"{gold(d['de_value_g'] * 10000)} (+{gold(d['profit_g'] * 10000)}, {d['quality']} {d['type']}, estimate)")
+    if d["kind"] == "vendorflip":
+        return (f"🪙 {link}: {gold(d['price_g'] * 10000)} on the AH, vendors for {gold(d['vendor_g'] * 10000)} "
+                f"(+{gold(d['profit_g'] * 10000)} each)")
     liq = f"~{d['sold']:.0f}/day region"
     if d["kind"] == "dip":
         return (f"🔻 {link}: {gold(d['price'])}, {d['pct']:.0f}% under normal {gold(d['norm'])} "
@@ -161,6 +167,14 @@ def run():
         return
     region, names = load_region(), load_names()
     ts, deals, rising, moves = find_signals(cfg, snaps, region, names)
+    import profit
+    meta = profit.load_meta()
+    flip_min = cfg.get("min_flip_profit_silver", 10) * 100
+    prices = profit.Prices(snaps[-1][1], names, meta)
+    de_flips = [{**d, "kind": "deflip", "id": str(d["item_id"]), "name": d["item"]}
+                for d in profit.de_flip_rows(snaps[-1][1], names, meta, prices, flip_min)]
+    vendor_flips = [{**d, "kind": "vendorflip", "id": str(d["item_id"]), "name": d["item"]}
+                    for d in profit.vendor_flip_rows(snaps[-1][1], names, meta, flip_min)]
     n = cfg["max_alerts_per_section"]
     stamp = ts.strftime("%Y-%m-%d %H:%M UTC")
 
@@ -170,7 +184,8 @@ def run():
            f"{len(snaps)} snapshots in the last {cfg['history_days']} days. "
            f"Filters: under {cfg['max_price_gold']}g, dip ≥{cfg['dip_pct']}%, "
            f"≥{cfg['min_region_sold_per_day']} sold/day in region.", ""]
-    for title, items in (("Deals (buy)", deals), ("Rising (sell into it)", rising), ("Big moves since last scan", moves)):
+    for title, items in (("Deals (buy)", deals), ("Rising (sell into it)", rising), ("Big moves since last scan", moves),
+                         ("Disenchant flips (buy and disenchant)", de_flips), ("Vendor flips (buy and vendor)", vendor_flips)):
         rep.append(f"## {title} ({len(items)})")
         rep += [f"- {line(d)} _[normal from {d['basis']}]_" if d["kind"] == "dip" else f"- {line(d)}" for d in items[:50]]
         rep.append("")
@@ -183,10 +198,11 @@ def run():
             active_before = set(json.load(f))
     except FileNotFoundError:
         active_before = set()
-    active_now = {f"{d['kind']}:{d['id']}" for d in deals + rising + moves}
+    active_now = {f"{d['kind']}:{d['id']}" for d in deals + rising + moves + de_flips + vendor_flips}
     fresh = lambda items: [d for d in items if f"{d['kind']}:{d['id']}" not in active_before][:n]
     sections = [("**Deals: buy these**", fresh(deals)), ("**Rising: sell into it**", fresh(rising)),
-                ("**Big moves**", fresh(moves))]
+                ("**Big moves**", fresh(moves)), ("**Disenchant flips: buy, then disenchant**", fresh(de_flips)),
+                ("**Vendor flips: buy, then vendor**", fresh(vendor_flips))]
     if any(items for _, items in sections):
         msg = [f"**TSM Forever: RP Horde scan {stamp}**"]
         for title, items in sections:

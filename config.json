@@ -11,5 +11,6 @@
   "spike_pct": 40,
   "max_alerts_per_section": 10,
   "watchlist": [],
-  "min_profit_silver": 10
+  "min_profit_silver": 10,
+  "min_flip_profit_silver": 10
 }

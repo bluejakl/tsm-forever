@@ -64,3 +64,14 @@
 - 💥 [Formula: Enchant Cloak - Lesser Shadow Resistance](<https://www.wowhead.com/forever/item=11098>): 20s 01c → 37s 55c (+88%, ~6/day region)
 - 💥 [Two of Warlords](<https://www.wowhead.com/forever/item=19259>): 2g 57s → 3g 97s (+54%, ~8/day region)
 - 💥 [Gray Woolen Shirt](<https://www.wowhead.com/forever/item=2587>): 5s 19c → 7s 31c (+41%, ~10/day region)
+
+## Disenchant flips (buy and disenchant) (4)
+- ✨ [Ironfeather Leggings](<https://www.wowhead.com/forever/item=252486>): 80g 00s on the AH, disenchants for about 85g 85s (+5g 85s, purple armor, estimate)
+- ✨ [Glowstar Rod](<https://www.wowhead.com/forever/item=15281>): 3g 92s on the AH, disenchants for about 4g 28s (+36s 22c, green weapon, estimate)
+- ✨ [Imperial Plate Bracers](<https://www.wowhead.com/forever/item=12425>): 1g 00s on the AH, disenchants for about 1g 14s (+14s 44c, green armor, estimate)
+- ✨ [Jouster's Wristguards](<https://www.wowhead.com/forever/item=8156>): 38s 64c on the AH, disenchants for about 48s 74c (+10s 10c, green armor, estimate)
+
+## Vendor flips (buy and vendor) (3)
+- 🪙 [Lich's Index Finger](<https://www.wowhead.com/forever/item=273125>): 1g 00s on the AH, vendors for 2g 50s (+1g 50s each)
+- 🪙 [Golem Heart](<https://www.wowhead.com/forever/item=273127>): 2g 22s on the AH, vendors for 2g 50s (+27s 03c each)
+- 🪙 [Maker's Spark](<https://www.wowhead.com/forever/item=273128>): 2g 29s on the AH, vendors for 2g 50s (+20s 05c each)
