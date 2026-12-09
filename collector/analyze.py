@@ -55,6 +55,34 @@ def load_region():
         return {r["itemId"]: (float(r["soldPerDay"] or 0), float(r["saleRate"] or 0)) for r in csv.DictReader(f)}
 
 
+def load_auctionator(as_of, max_age_hours):
+    """Your own Auctionator scan: {itemId: (lowest copper, listed, scanned at)}, only items seen in the
+    newest scan day and only if that scan is within max_age_hours of as_of."""
+    path = os.path.join(DATA, "auctionator_latest.csv")
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return {}
+    saved = max(r["savedAt"] for r in rows)
+    at = datetime.strptime(saved, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    if max_age_hours is not None and abs((as_of - at).total_seconds()) > max_age_hours * 3600:
+        return {}
+    newest_day = max(r["lastSeen"] for r in rows if r["savedAt"] == saved)
+    out = {}
+    for r in rows:
+        if r["savedAt"] != saved or r["lastSeen"] != newest_day or not r["minBuyout"]:
+            continue
+        price, listed = int(float(r["minBuyout"])), int(r["listed"] or 0)
+        cur = out.get(r["itemId"])
+        if r["variant"] == "" or cur is None or price < cur[0]:
+            if cur and r["variant"] != "" and cur[3] == "":
+                continue  # prefer the plain item entry over gear variants
+            out[r["itemId"]] = (price, listed, saved, r["variant"])
+    return {k: v[:3] for k, v in out.items()}
+
+
 def load_names():
     path = os.path.join(DATA, "items.csv")
     if not os.path.exists(path):

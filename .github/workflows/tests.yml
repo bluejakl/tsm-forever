@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths: ["collector/**", "tests/**", "config.json", "data/item_meta.csv"]
+    paths: ["collector/**", "tests/**", "config.json", "data/item_meta.csv", "data/auctionator_latest.csv"]
   workflow_dispatch:
 
 jobs:
@@ -16,3 +16,5 @@ jobs:
           python-version: "3.12"
       - name: Vendor prices follow hotfixes (newest TSM file wins, stale ones expire)
         run: python tests/test_vendor_refresh.py
+      - name: Auctionator import (decodes, newest scan wins)
+        run: python tests/test_auctionator.py

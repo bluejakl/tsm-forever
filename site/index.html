@@ -74,7 +74,7 @@
       <select id="deal-n"><option value="25">25</option><option value="50">50</option><option value="1000">All</option></select>
     </div>
     <div class="scroll"><table>
-      <thead><tr><th>Item</th><th class="num">Cheapest</th><th class="num">Normal</th><th class="num">Under normal</th><th class="num">Profit each</th><th class="num">Sold/day (region)</th></tr></thead>
+      <thead><tr><th>Item</th><th class="num">Cheapest</th><th class="num">Normal</th><th class="num">Under normal</th><th class="num">Profit each</th><th class="num">Sold/day (region)</th><th class="num" title="Lowest price in your latest Auctionator scan, and how many were listed">Your scan</th></tr></thead>
       <tbody id="deal-rows"></tbody>
     </table></div>
   </section>
@@ -95,7 +95,7 @@
     </div>
     <div class="card chart" id="mat-chart"></div>
     <div class="scroll"><table>
-      <thead><tr><th>Item</th><th>Profession</th><th class="num">Market</th><th class="num">Cheapest now</th><th class="num">Historical</th><th class="num">vs. historical</th><th class="num">Sold/day (region)</th></tr></thead>
+      <thead><tr><th>Item</th><th>Profession</th><th class="num">Market</th><th class="num">Cheapest now</th><th class="num">Historical</th><th class="num">vs. historical</th><th class="num">Sold/day (region)</th><th class="num" title="Lowest price in your latest Auctionator scan, and how many were listed">Your scan</th></tr></thead>
       <tbody id="mat-rows"></tbody>
     </table></div>
   </section>
@@ -142,7 +142,7 @@
 
   <details>
     <summary>How these numbers are made</summary>
-    <p>Prices come from TradeSkillMaster's free public files for WoW Forever (US, RP Horde auction house). A GitHub job checks hourly, saves each new scan, and rebuilds this page. "Sold/day (region)" is TSM's estimate across all US Forever realms, so read it as demand, not what our AH alone will move. Until 6 scans are saved, "normal" is the lower of TSM's market and historical values; after that it is the median of our own saved scans. Recipes and item details (level, quality, vendor price) come from our TSM addon data; disenchant values use the table at <a href="https://www.wow-professions.com/forever/disenchanting-guide">wow-professions.com</a>.</p>
+    <p>Prices come from TradeSkillMaster's free public files for WoW Forever (US, RP Horde auction house). A GitHub job checks hourly, saves each new scan, and rebuilds this page. "Sold/day (region)" is TSM's estimate across all US Forever realms, so read it as demand, not what our AH alone will move. Until 6 scans are saved, "normal" is the lower of TSM's market and historical values; after that it is the median of our own saved scans. Recipes and item details (level, quality, vendor price) come from our TSM addon data. "Your scan" is the lowest price (and number listed) from your latest Auctionator scan, shown only if that scan is under a day old; disenchant values use the table at <a href="https://www.wow-professions.com/forever/disenchanting-guide">wow-professions.com</a>.</p>
     <p>Code and data: <a href="https://github.com/bluejakl/tsm-forever">github.com/bluejakl/tsm-forever</a>. Prices: <a href="https://tradeskillmaster.com/public-data">tradeskillmaster.com/public-data</a>.</p>
   </details>
   <footer id="foot"></footer>
@@ -191,7 +191,7 @@ function drawDeals() {
   const rows = D.deals.slice();
   if (S.sort === 'price_g') rows.sort((a, b) => a.price_g - b.price_g);
   else if (S.sort !== 'score') rows.sort((a, b) => b[S.sort] - a[S.sort]);
-  if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'empty'; td.textContent = 'No deals right now.'; return; }
+  if (!rows.length) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.className = 'empty'; td.textContent = 'No deals right now.'; return; }
   rows.slice(0, S.n).forEach((r) => {
     const tr = tb.insertRow();
     const td = tr.insertCell(), u = safeUrl(r.wowhead);
@@ -199,7 +199,12 @@ function drawDeals() {
     cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.normal_g), 'num');
     cell(tr, Math.round(r.pct_under) + '%', 'num good'); cell(tr, '+' + gold(r.profit_g), 'num');
     cell(tr, d3.format(',.0f')(r.region_sold_per_day), 'num');
+    yourScan(tr, r);
   });
+}
+
+function yourScan(tr, r) {
+  cell(tr, r.your_scan_g == null ? '—' : gold(r.your_scan_g) + ' (' + d3.format(',')(r.your_listed) + ')', 'num');
 }
 
 function mats() { return D.materials.filter((r) => !S.prof || r.profession === S.prof); }
@@ -213,6 +218,7 @@ function drawMatTable() {
     cell(tr, gold(r.historical_g), 'num');
     cell(tr, p == null ? '—' : (p > 0 ? '+' : '') + p.toFixed(0) + '%', 'num ' + (p == null ? '' : p < 0 ? 'good' : p > 0 ? 'bad' : ''));
     cell(tr, d3.format(',.0f')(r.region_sold_per_day), 'num');
+    yourScan(tr, r);
   });
 }
 

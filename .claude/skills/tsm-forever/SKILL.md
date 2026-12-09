@@ -18,13 +18,15 @@ Repo: https://github.com/bluejakl/tsm-forever (branch `main`). Read files throug
 | Path | What it is |
 |---|---|
 | `dashboard/status.json` | Latest realm scan time, region scan time, snapshot count, deal/rising/move counts, current filter settings |
-| `dashboard/deals.json` | Current deals: item, item_id, price_g (cheapest listing), normal_g, pct_under, profit_g, region_sold_per_day, normal_from, wowhead link. Sorted best value first |
-| `dashboard/materials.json` | ~43 profession materials (Blacksmithing, Mining, Tailoring, Enchanting, gems/elementals): market_g, cheapest_g, historical_g, vs_historical_pct, region_sold_per_day |
+| `dashboard/deals.json` | Current deals: item, item_id, price_g (cheapest listing), normal_g, pct_under, profit_g, region_sold_per_day, normal_from, wowhead link, your_scan_g / your_listed / your_scan_at (lowest price and number listed in Justin's latest Auctionator scan, null if none or over a day old: if your_scan_g is well above price_g the deal has probably sold). Sorted best value first |
+| `dashboard/materials.json` | ~43 profession materials (Blacksmithing, Mining, Tailoring, Enchanting, gems/elementals): market_g, cheapest_g, historical_g, vs_historical_pct, region_sold_per_day, your_scan_g, your_listed, your_scan_at |
 | `dashboard/history.json` | Every saved scan's market_g and cheapest_g for those materials (for trends) |
 | `dashboard/crafting.json` | Every recipe Justin's (and later Candy's) characters know: recipe, profession, owner, makes, mat_cost_g, sell_g (after 5% AH cut), de_g (expected disenchant value), best ("sell" or "disenchant"), profit_g, region_sold_per_day, price_basis, missing_prices. Sorted most profitable first |
 | `dashboard/de_flips.json` | AH gear listed below its expected disenchant value: item, price_g, de_value_g, profit_g, required_level, quality, type |
 | `dashboard/vendor_flips.json` | AH items listed below what a vendor pays: item, price_g, vendor_g, profit_g, vendor_price_from (when the TSM file that gave the vendor price was saved) |
 | `data/recipes_<owner>.json` | Raw recipe lists (materials by itemId) parsed from each player's TSM addon data |
+| `data/auctionator_latest.csv` | From Justin's Auctionator scans (uploaded by hand): key, itemId, variant (gear), minBuyout (copper, lowest in his latest scan of that item), listed, lastSeen (game day), savedAt (UTC scan time). Fresher than TSM's ~3-hourly file when recent; say the scan time |
+| `data/auctionator_history.csv.gz` | Daily low, high and listed per item from those scans (10 or so days per upload) |
 | `data/item_meta.csv` | Item details from TSM's item cache: itemLevel, minLevel (required level), vendorSell (copper), classId (2 weapon, 4 armor, 7 trade goods), subClassId, quality (1 white, 2 green, 3 blue, 4 purple), savedAt (UTC time the TSM file it came from was saved). Blizzard hotfixes can change vendor prices (Dec 2026: https://www.wowhead.com/forever/news/vendor-price-nerfed-on-some-end-game-dungeon-crafting-materials-in-wow-forever-384132), so always say how old a vendor price is. Vendor prices older than `max_vendor_data_age_days` in config.json are not used |
 | `reports/latest.md` | Full text report of deals, rising items and big moves at the latest scan |
 | `data/items.csv` | itemId → name for every item TSM has seen |
@@ -72,6 +74,7 @@ The tracker itself is in the same repo:
 - `collector/collect.py` runs hourly in GitHub Actions (`.github/workflows/collect.yml`), saves new scans and posts to Discord.
 - `collector/analyze.py` finds deals, rising prices and big moves.
 - `collector/dashboard_data.py` builds `dashboard/*.json`; `collector/profit.py` does the crafting, disenchant and vendor-flip math.
+- `collector/auctionator_saved.py <Auctionator.lua>` imports an Auctionator scan (price database only); newest scan wins.
 - `collector/tsm_saved.py <TradeSkillMaster.lua> <owner>` refreshes `data/recipes_<owner>.json` and `data/item_meta.csv` from a player's TSM addon file (found at `World of Warcraft\_forever_\WTF\Account\<ACCOUNT>\SavedVariables\TradeSkillMaster.lua`). It keeps only recipes and item details, never character names, gold or mail. Each item is stamped with the file's save time; details from a newer file replace older ones, an older file never overwrites newer data. Never commit the .lua file itself: the repo is public.
 - `site/index.html` is the dashboard page.
 

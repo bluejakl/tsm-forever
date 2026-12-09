@@ -13,5 +13,7 @@
   "watchlist": [],
   "min_profit_silver": 10,
   "min_flip_profit_silver": 10,
-  "max_vendor_data_age_days": 2
+  "max_vendor_data_age_days": 2,
+  "auctionator_realm": "RP Horde",
+  "max_auctionator_age_hours": 24
 }

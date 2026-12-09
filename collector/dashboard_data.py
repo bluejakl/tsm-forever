@@ -62,6 +62,13 @@ def main():
         "min_region_sold_per_day": cfg["min_region_sold_per_day"],
     }], src)
 
+    auc = analyze.load_auctionator(ts, cfg.get("max_auctionator_age_hours"))
+
+    def yours(k):
+        a = auc.get(str(k))
+        return {"your_scan_g": g(a[0]) if a else None, "your_listed": a[1] if a else None,
+                "your_scan_at": a[2] if a else None}
+
     write("deals.json", [{
         "item_id": int(d["id"]),
         "item": d["name"],
@@ -72,7 +79,8 @@ def main():
         "region_sold_per_day": round(d["sold"], 1),
         "normal_from": d["basis"],
         "wowhead": analyze.WOWHEAD.format(d["id"]),
-    } for d in deals[:150]], src)
+        **yours(d["id"]),
+    } for d in deals[:150]], src + "; your_scan_* from your Auctionator scan (collector/auctionator_saved.py)")
 
     latest = snaps[-1][1]
     mats, hist = [], []
@@ -88,6 +96,7 @@ def main():
                 "market_g": g(mv), "cheapest_g": g(mb) if mb else None, "historical_g": g(h),
                 "vs_historical_pct": round((mv / h - 1) * 100, 1) if h else None,
                 "region_sold_per_day": round(sold, 1),
+                **yours(i),
             })
             for t, rows in snaps:
                 if k in rows:

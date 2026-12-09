@@ -14,3 +14,7 @@ Hourly price tracker for WoW Forever (US, RP Horde), built on TradeSkillMaster's
 - Dashboard: https://bluejakl.github.io/tsm-forever/ (`site/index.html`), rebuilt and published to GitHub Pages after each new scan.
 - Claude skill: `.claude/skills/tsm-forever/SKILL.md` tells Claude where the data lives and how to answer price questions. Upload the packaged `.skill` to Claude to use it in chat.
 - Settings: `config.json`. Prices in the data are in copper (10,000 copper = 1 gold).
+
+## Auctionator scans (optional)
+
+`collector/auctionator_saved.py <Auctionator.lua>` reads only the price database from an Auctionator addon file (scan in game, `/reload`, then grab `WTF\Account\<ACCOUNT>\SavedVariables\Auctionator.lua`). It writes `data/auctionator_latest.csv` (your lowest price and number listed per item) and `data/auctionator_history.csv.gz` (daily low, high and listed). A newer scan always wins. The dashboard shows it as "Your scan" next to TSM's prices when the scan is under `max_auctionator_age_hours` old. Shopping lists, posting history and settings are never read.
