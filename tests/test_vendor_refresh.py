@@ -112,7 +112,8 @@ def main():
         before = {i: scan.get(str(i)) for i in NERFED}
 
         # 1. A file saved after the hotfix (50s) replaces whatever we had.
-        fresh_at = scan_time - timedelta(hours=1)
+        # Saved "now", so it is newer than any real file already in the repo.
+        fresh_at = datetime.now(timezone.utc).replace(microsecond=0)
         p = os.path.join(tmp, "fresh.lua")
         open(p, "w").write(tsm_file(NEW, fresh_at))
         print(run(repo, "collector/tsm_saved.py", p, "test"))
