@@ -9,6 +9,7 @@ import csv
 import glob
 import json
 import os
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -32,29 +33,22 @@ ARMOR, WEAPON = 4, 2
 UNCOMMON, RARE, EPIC = 2, 3, 4
 
 
-# Items added in WoW Forever (IDs from here up) can have stale vendor prices in TSM's
-# saved cache (Lich's Index Finger was cached at 2g 50s; the game pays 50s), so their
-# vendor price is only used when it has been checked in-game and put in vendor_overrides.csv.
-FOREVER_ITEM_IDS_FROM = 240000
-
-
 def load_meta():
     path = os.path.join(DATA, "item_meta.csv")
     if not os.path.exists(path):
         return {}
     with open(path) as f:
-        meta = {r["itemId"]: {k: (int(v) if k != "name" and v not in ("", None) else v) for k, v in r.items()}
+        return {r["itemId"]: {k: (v if k in ("name", "savedAt") else int(v) if v not in ("", None) else None)
+                              for k, v in r.items()}
                 for r in csv.DictReader(f)}
-    for iid, m in meta.items():
-        m["vendorChecked"] = int(iid) < FOREVER_ITEM_IDS_FROM
-    opath = os.path.join(DATA, "vendor_overrides.csv")
-    if os.path.exists(opath):
-        with open(opath) as f:
-            for r in csv.DictReader(f):
-                if r["itemId"] in meta:
-                    meta[r["itemId"]]["vendorSell"] = int(r["vendorSell"])
-                    meta[r["itemId"]]["vendorChecked"] = True
-    return meta
+
+
+def meta_age_days(m, as_of):
+    """Days between when an item's details were saved and the price scan they are used with."""
+    saved = m.get("savedAt")
+    if not saved:
+        return None
+    return (as_of - datetime.strptime(saved, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 86400
 
 
 def load_recipes():
@@ -68,8 +62,9 @@ def load_recipes():
 
 
 class Prices:
-    def __init__(self, latest, names, meta):
+    def __init__(self, latest, names, meta, as_of=None, max_meta_age_days=None):
         self.latest, self.meta = latest, meta
+        self.as_of, self.max_age = as_of, max_meta_age_days
         self.by_name = {}
         for iid, n in names.items():
             if iid in latest:
@@ -85,10 +80,17 @@ class Prices:
             if mb:
                 return mb, "AH cheapest"
         m = self.meta.get(iid)
-        if m and m.get("vendorSell") and m.get("vendorChecked"):
+        if m and m.get("vendorSell") and self.fresh(m):
             # Vendors usually sell for about 4x what they pay; this is an estimate.
             return m["vendorSell"] * 4, "vendor (est.)"
         return None, "no price"
+
+    def fresh(self, m):
+        """Vendor prices change with hotfixes, so only use ones from a recent TSM file."""
+        if self.as_of is None or self.max_age is None:
+            return True
+        age = meta_age_days(m, self.as_of)
+        return age is not None and age <= self.max_age
 
     def sell(self, iid):
         mv = self.latest.get(str(iid), (0, 0, 0))[0]
@@ -178,17 +180,18 @@ def de_flip_rows(latest, names, meta, prices, min_profit_copper):
     return rows
 
 
-def vendor_flip_rows(latest, names, meta, min_profit_copper):
+def vendor_flip_rows(latest, names, meta, min_profit_copper, prices):
     """AH listings cheaper than what a vendor pays for them: buy, then vendor."""
     rows = []
     for iid, (mv, mb, _) in latest.items():
         m = meta.get(iid)
-        if not mb or not m or not m.get("vendorSell") or not m.get("vendorChecked"):
+        if not mb or not m or not m.get("vendorSell") or not prices.fresh(m):
             continue
         if m["vendorSell"] - mb >= min_profit_copper:
             rows.append({"item_id": int(iid), "item": names.get(iid, m["name"]), "price_g": round(mb / 10000, 4),
                          "vendor_g": round(m["vendorSell"] / 10000, 4),
                          "profit_g": round((m["vendorSell"] - mb) / 10000, 4),
+                         "vendor_price_from": m.get("savedAt"),
                          "wowhead": f"https://www.wowhead.com/forever/item={iid}"})
     rows.sort(key=lambda x: -x["profit_g"])
     return rows

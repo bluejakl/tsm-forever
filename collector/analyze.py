@@ -127,7 +127,7 @@ def line(d):
                 f"{gold(d['de_value_g'] * 10000)} (+{gold(d['profit_g'] * 10000)}, {d['quality']} {d['type']}, estimate)")
     if d["kind"] == "vendorflip":
         return (f"🪙 {link}: {gold(d['price_g'] * 10000)} on the AH, vendors for {gold(d['vendor_g'] * 10000)} "
-                f"(+{gold(d['profit_g'] * 10000)} each)")
+                f"(+{gold(d['profit_g'] * 10000)} each; vendor price as of {(d.get('vendor_price_from') or '?')[:10]})")
     liq = f"~{d['sold']:.0f}/day region"
     if d["kind"] == "dip":
         return (f"🔻 {link}: {gold(d['price'])}, {d['pct']:.0f}% under normal {gold(d['norm'])} "
@@ -170,11 +170,11 @@ def run():
     import profit
     meta = profit.load_meta()
     flip_min = cfg.get("min_flip_profit_silver", 10) * 100
-    prices = profit.Prices(snaps[-1][1], names, meta)
+    prices = profit.Prices(snaps[-1][1], names, meta, ts, cfg.get("max_vendor_data_age_days"))
     de_flips = [{**d, "kind": "deflip", "id": str(d["item_id"]), "name": d["item"]}
                 for d in profit.de_flip_rows(snaps[-1][1], names, meta, prices, flip_min)]
     vendor_flips = [{**d, "kind": "vendorflip", "id": str(d["item_id"]), "name": d["item"]}
-                    for d in profit.vendor_flip_rows(snaps[-1][1], names, meta, flip_min)]
+                    for d in profit.vendor_flip_rows(snaps[-1][1], names, meta, flip_min, prices)]
     n = cfg["max_alerts_per_section"]
     stamp = ts.strftime("%Y-%m-%d %H:%M UTC")
 

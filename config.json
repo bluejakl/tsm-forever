@@ -12,5 +12,6 @@
   "max_alerts_per_section": 10,
   "watchlist": [],
   "min_profit_silver": 10,
-  "min_flip_profit_silver": 10
+  "min_flip_profit_silver": 10,
+  "max_vendor_data_age_days": 2
 }

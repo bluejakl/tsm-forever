@@ -8,7 +8,10 @@ Usage:
                              profession, crafted item, how many it makes, and materials.
                              Character names are left out on purpose.
   data/item_meta.csv         item level, required level, quality, class, subclass and vendor
-                             sell price from TSM's item cache, merged with what is already there.
+                             sell price from TSM's item cache, each stamped with when this file
+                             was saved (savedAt, UTC). When merging, an item's details from a
+                             newer file replace older ones, so game hotfixes (like a vendor price
+                             change) flow through as soon as a fresher file is processed.
 
 Nothing else from the file (gold, mail, auctions, character names, settings) is kept.
 Standard library only, so it runs anywhere Python 3.9+ does."""
@@ -19,12 +22,14 @@ import os
 import re
 import struct
 import sys
+import time
 import zlib
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 META_FIELDS = ["itemId", "name", "itemLevel", "minLevel", "maxStack", "vendorSell",
-               "invSlotId", "classId", "subClassId", "quality"]
+               "invSlotId", "classId", "subClassId", "quality", "savedAt"]
 
 
 # ---------- crafts table (plain Lua) ----------
@@ -224,6 +229,15 @@ def extract_item_meta(text):
     return meta
 
 
+def saved_at(text):
+    """When the game last wrote this file: the newest Unix timestamp TSM stored in it."""
+    now = time.time()
+    stamps = [int(x) for x in re.findall(r"= (1[6-9]\d{8})\b", text) if int(x) <= now + 86400]
+    if not stamps:
+        raise ValueError("could not find any timestamps in the TSM file to date it")
+    return datetime.fromtimestamp(max(stamps), timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def main():
     if len(sys.argv) != 3:
         print(__doc__)
@@ -245,7 +259,15 @@ def main():
             for r in csv.DictReader(f):
                 meta[int(r["itemId"])] = r
     new = extract_item_meta(text)
-    meta.update(new)
+    stamp = saved_at(text)
+    replaced = 0
+    for iid, m in new.items():
+        old = meta.get(iid)
+        if old and (old.get("savedAt") or "") > stamp:
+            continue  # what we already have came from a newer file
+        if old and str(old.get("vendorSell")) != str(m["vendorSell"]):
+            replaced += 1
+        meta[iid] = {**m, "savedAt": stamp}
     with open(meta_path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=META_FIELDS, extrasaction="ignore")
         w.writeheader()
@@ -255,7 +277,8 @@ def main():
     by_prof = {}
     for r in recipes:
         by_prof[r["profession"]] = by_prof.get(r["profession"], 0) + 1
-    print(f"{owner}: {len(recipes)} recipes {by_prof}; item cache {len(new)} items (total {len(meta)})")
+    print(f"{owner}: file saved {stamp}; {len(recipes)} recipes {by_prof}; "
+          f"item cache {len(new)} items (total {len(meta)}, {replaced} vendor prices changed)")
     return 0
 
 

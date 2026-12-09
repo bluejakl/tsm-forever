@@ -133,9 +133,9 @@
 
   <section>
     <h2>Vendor flips</h2>
-    <p class="sub">Items listed for less than a vendor pays. Buy and sell straight to any vendor, no risk.</p>
+    <p class="sub">Items listed for less than a vendor pays. Vendor prices come from the newest TSM addon file we have and can change with game hotfixes, so check the date. Flips are hidden once that file is older than the limit in config.json.</p>
     <div class="scroll"><table>
-      <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Vendor pays</th><th class="num">Profit each</th></tr></thead>
+      <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Vendor pays</th><th class="num">Profit each</th><th>Vendor price as of</th></tr></thead>
       <tbody id="vendor-rows"></tbody>
     </table></div>
   </section>
@@ -323,11 +323,11 @@ function drawFlips() {
     cell(tr, r.required_level, 'num'); cell(tr, `${r.quality} ${r.type}`);
   });
   const vf = $('vendor-rows'); vf.replaceChildren();
-  if (!D.vendor_flips.length) emptyRow(vf, 4, 'No vendor flips right now.');
+  if (!D.vendor_flips.length) emptyRow(vf, 5, 'No vendor flips right now (or the TSM file is too old: upload a fresh one).');
   D.vendor_flips.slice(0, 50).forEach((r) => {
     const tr = vf.insertRow();
     link(tr, r.item, r.wowhead);
-    cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.vendor_g), 'num'); cell(tr, '+' + gold(r.profit_g), 'num good');
+    cell(tr, gold(r.price_g), 'num'); cell(tr, gold(r.vendor_g), 'num'); cell(tr, '+' + gold(r.profit_g), 'num good'); cell(tr, (r.vendor_price_from || '').slice(0, 10));
   });
 }
 
