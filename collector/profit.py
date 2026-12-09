@@ -32,13 +32,29 @@ ARMOR, WEAPON = 4, 2
 UNCOMMON, RARE, EPIC = 2, 3, 4
 
 
+# Items added in WoW Forever (IDs from here up) can have stale vendor prices in TSM's
+# saved cache (Lich's Index Finger was cached at 2g 50s; the game pays 50s), so their
+# vendor price is only used when it has been checked in-game and put in vendor_overrides.csv.
+FOREVER_ITEM_IDS_FROM = 240000
+
+
 def load_meta():
     path = os.path.join(DATA, "item_meta.csv")
     if not os.path.exists(path):
         return {}
     with open(path) as f:
-        return {r["itemId"]: {k: (int(v) if k != "name" and v not in ("", None) else v) for k, v in r.items()}
+        meta = {r["itemId"]: {k: (int(v) if k != "name" and v not in ("", None) else v) for k, v in r.items()}
                 for r in csv.DictReader(f)}
+    for iid, m in meta.items():
+        m["vendorChecked"] = int(iid) < FOREVER_ITEM_IDS_FROM
+    opath = os.path.join(DATA, "vendor_overrides.csv")
+    if os.path.exists(opath):
+        with open(opath) as f:
+            for r in csv.DictReader(f):
+                if r["itemId"] in meta:
+                    meta[r["itemId"]]["vendorSell"] = int(r["vendorSell"])
+                    meta[r["itemId"]]["vendorChecked"] = True
+    return meta
 
 
 def load_recipes():
@@ -69,7 +85,7 @@ class Prices:
             if mb:
                 return mb, "AH cheapest"
         m = self.meta.get(iid)
-        if m and m.get("vendorSell"):
+        if m and m.get("vendorSell") and m.get("vendorChecked"):
             # Vendors usually sell for about 4x what they pay; this is an estimate.
             return m["vendorSell"] * 4, "vendor (est.)"
         return None, "no price"
@@ -167,7 +183,7 @@ def vendor_flip_rows(latest, names, meta, min_profit_copper):
     rows = []
     for iid, (mv, mb, _) in latest.items():
         m = meta.get(iid)
-        if not mb or not m or not m.get("vendorSell"):
+        if not mb or not m or not m.get("vendorSell") or not m.get("vendorChecked"):
             continue
         if m["vendorSell"] - mb >= min_profit_copper:
             rows.append({"item_id": int(iid), "item": names.get(iid, m["name"]), "price_g": round(mb / 10000, 4),

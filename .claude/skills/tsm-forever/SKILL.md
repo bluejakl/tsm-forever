@@ -26,6 +26,7 @@ Repo: https://github.com/bluejakl/tsm-forever (branch `main`). Read files throug
 | `dashboard/vendor_flips.json` | AH items listed below what a vendor pays: item, price_g, vendor_g, profit_g |
 | `data/recipes_<owner>.json` | Raw recipe lists (materials by itemId) parsed from each player's TSM addon data |
 | `data/item_meta.csv` | Item details from TSM's item cache: itemLevel, minLevel (required level), vendorSell (copper), classId (2 weapon, 4 armor, 7 trade goods), subClassId, quality (1 white, 2 green, 3 blue, 4 purple) |
+| `data/vendor_overrides.csv` | Vendor prices checked in-game. They override TSM's cache, which was wrong for some Forever-only items (Lich's Index Finger cached at 2g 50s, real price 50s). Vendor prices for Forever-only items (ID 240000+) are not trusted unless listed here |
 | `reports/latest.md` | Full text report of deals, rising items and big moves at the latest scan |
 | `data/items.csv` | itemId → name for every item TSM has seen |
 | `data/region_latest.csv` | Region stats per itemId: marketValue, historical, avgSalePrice, saleRate, soldPerDay (prices in copper) |
