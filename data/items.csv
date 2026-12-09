@@ -3201,6 +3201,7 @@ itemId,name
 8499,Tiny Crimson Whelpling
 8500,Great Horned Owl
 8501,Hawk Owl
+8508,Large Fin
 8544,Mageweave Bandage
 8545,Heavy Mageweave Bandage
 8685,Dran's Ripple Delivery
@@ -4330,6 +4331,7 @@ itemId,name
 12555,Battlechaser's Greaves
 12607,Brilliant Chromatic Scale
 12613,Runic Breastplate
+12614,Runic Plate Leggings
 12620,Enchanted Thorium Helm
 12624,Wildthorn Mail
 12628,Demon Forged Breastplate
@@ -6327,6 +6329,7 @@ itemId,name
 18611,Gnarlpine Leggings
 18612,Bloody Chain Boots
 18631,Truesilver Transformer
+18634,Gyrofreeze Ice Reflector
 18637,Major Recombobulator
 18638,Hyper-Radiant Flame Reflector
 18639,Ultra-Flash Shadow Reflector
@@ -6388,6 +6391,7 @@ itemId,name
 19043,Heavy Timbermaw Belt
 19044,Might of the Timbermaw
 19047,Wisdom of the Timbermaw
+19048,Heavy Timbermaw Boots
 19049,Timbermaw Brawlers
 19050,Mantle of the Timbermaw
 19051,Girdle of the Dawn
@@ -7052,6 +7056,7 @@ itemId,name
 254136,Pattern: Ghostweave Hood
 254137,Earthenweave Crown
 254138,Pattern: Earthenweave Crown
+254139,Bottomless Reagent Bag
 254140,Pattern: Bottomless Reagent Bag
 254432,Carved Centaur Totem
 254681,Pattern: Stormcloth Pants
