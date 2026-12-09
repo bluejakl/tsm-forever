@@ -192,10 +192,10 @@
    "result_item_id": 250620,
    "num_result": 1,
    "mats": {
+    "2840": 2,
     "818": 2,
-    "774": 2,
     "2318": 4,
-    "2840": 2
+    "774": 2
    },
    "known_by_characters": 1,
    "realm": "Horde - Roleplay"
@@ -572,9 +572,9 @@
    "result_item_id": 252424,
    "num_result": 1,
    "mats": {
+    "7286": 2,
     "4231": 2,
-    "2318": 12,
-    "7286": 2
+    "2318": 12
    },
    "known_by_characters": 1,
    "realm": "Horde - Roleplay"
@@ -761,9 +761,9 @@
    "result_item_id": 4242,
    "num_result": 1,
    "mats": {
+    "2318": 6,
     "2320": 2,
-    "4231": 1,
-    "2318": 6
+    "4231": 1
    },
    "known_by_characters": 1,
    "realm": "Horde - Roleplay"
@@ -814,9 +814,9 @@
    "result_item_id": 4243,
    "num_result": 1,
    "mats": {
+    "2320": 4,
     "2318": 6,
-    "4231": 3,
-    "2320": 4
+    "4231": 3
    },
    "known_by_characters": 1,
    "realm": "Horde - Roleplay"
@@ -1061,9 +1061,9 @@
    "result_item_id": 277715,
    "num_result": 1,
    "mats": {
+    "2320": 3,
     "4231": 1,
-    "2318": 8,
-    "2320": 3
+    "2318": 8
    },
    "known_by_characters": 1,
    "realm": "Horde - Roleplay"
