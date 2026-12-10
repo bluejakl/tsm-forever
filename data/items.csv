@@ -4130,6 +4130,7 @@ itemId,name
 11590,Mechanical Repair Kit
 11602,Grim Guzzler Key
 11603,Vilerend Slicer
+11605,Dark Iron Shoulders
 11607,Dark Iron Sunderer
 11608,Dark Iron Pulverizer
 11610,Plans: Dark Iron Pulverizer
@@ -4332,6 +4333,7 @@ itemId,name
 12607,Brilliant Chromatic Scale
 12613,Runic Breastplate
 12614,Runic Plate Leggings
+12619,Enchanted Thorium Leggings
 12620,Enchanted Thorium Helm
 12624,Wildthorn Mail
 12628,Demon Forged Breastplate
@@ -5497,6 +5499,7 @@ itemId,name
 15135,Cutthroat's Cape
 15136,Cutthroat's Belt
 15137,Cutthroat's Mitts
+15138,Onyxia Scale Cloak
 15139,Cutthroat's Pants
 15140,Cutthroat's Mantle
 15142,Ghostwalker Boots
@@ -5728,6 +5731,7 @@ itemId,name
 15407,Cured Rugged Hide
 15408,Heavy Scorpid Scale
 15409,Refined Deeprock Salt
+15410,Scale of Onyxia
 15412,Green Dragonscale
 15414,Red Dragonscale
 15415,Blue Dragonscale
@@ -6015,6 +6019,7 @@ itemId,name
 15793,A Chewed Bone
 15794,Ripped Ogre Loincloth
 15798,Chipped Ogre Teeth
+15802,Mooncloth Boots
 15807,Light Crossbow
 15808,Fine Light Crossbow
 15809,Heavy Crossbow
@@ -6251,6 +6256,7 @@ itemId,name
 18042,Thorium Headed Arrow
 18045,Tender Wolf Steak
 18046,Recipe: Tender Wolf Steak
+18168,Force Reactive Disk
 18222,Thorny Vine
 18223,Serrated Petal
 18224,Lasher Root
@@ -6272,7 +6278,9 @@ itemId,name
 18254,Runn Tum Tuber Surprise
 18255,Runn Tum Tuber
 18256,Imbued Vial
+18257,Recipe: Major Rejuvenation Potion
 18258,Gordok Ogre Suit
+18262,Elemental Sharpening Stone
 18285,Crystallized Mana Shard
 18286,Condensed Mana Fragment
 18287,Evermurky
@@ -6603,6 +6611,7 @@ itemId,name
 217287,Greater Mystic Wand
 217495,Scroll of Cryoblast
 217716,
+229056,Pumice Chunk
 241650,Major Discolored Healing Potion
 246948,Distilled Firewater
 247239,Lesser Discolored Healing Potion
@@ -7391,9 +7400,17 @@ itemId,name
 273295,Seasonal Fish Steaks
 273636,Chef's Knife
 273815,Airy Windseeker's Shirt
+273924,
+274030,Malleable Essence of Nature
 274041,Document Box
 274048,
 274077,Mason's Note
+274273,Flask of Natural Accuracy
+274274,Flask of Natural Aggression
+274275,Flask of Natural Precision
+274276,Flask of Natural Swiftness
+274387,Swiftfeather Arrow
+274388,Swiftstrike Shot
 274490,Centaur Hoofwarmers
 274517,
 274947,Scroll of Imbue Lesser Flame
@@ -7406,6 +7423,7 @@ itemId,name
 275607,Swarmtender's Gloves
 275609,Swarmtender's Footpads
 275612,Bileblister Boots
+275613,Hivethrasher's Claws
 275615,Hivethrasher's Boots
 275616,Scalegut Clenchers
 275618,Scalegut Treaders
@@ -7422,6 +7440,7 @@ itemId,name
 275893,Searing Gourd
 275894,Ghastly Cloth
 275895,Fading Echo
+275940,Solidified Mana Shard
 276101,Zizplink's Grocery List
 276158,Crystallized Shard
 276160,Mana Fragment
@@ -7542,10 +7561,25 @@ itemId,name
 278121,Smoked Sausage
 278122,Carrot Salad
 278265,Nutritious Slime Sludge
+278991,
 279046,Cracked Crab Pincer
+279247,Steadfast Libram
+279248,Libram of Infusion
+279250,Idol of Swiftness
+279251,Idol of the Ursine Twins
+279253,Outlaw's Collar
+279255,Eternity Pauldrons
+279256,Tranquil Wristguards
+279258,Wild Leather Armor Kit
+279259,Ironwood Blade
+279261,Greenhammer
+279269,Fel Cape
+279271,Felblood Soul Bag
+279272,SAF-T Ultra Precision Scope
 279276,Mathystral Amulet Fragment
 279277,Mathystral Amulet
 279450,Fractured Insignia
+279513,
 279537,
 279938,Trapper's Workbench
 279940,Toxin Study
@@ -7787,6 +7821,7 @@ itemId,name
 286280,Uther Lightbringer's Gold Coin
 286281,Arthas' Gold Coin
 286288,Lady Jaina Proudmoore's Gold Coin
+286290,Lady Katrana Prestor's Gold Coin
 286292,Tirion Fordring's Gold Coin
 286299,Thrall's Gold Coin
 286300,Sonya Darkhallow's Gold Coin
