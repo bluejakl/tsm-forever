@@ -7400,7 +7400,14 @@ itemId,name
 273295,Seasonal Fish Steaks
 273636,Chef's Knife
 273815,Airy Windseeker's Shirt
+273892,
+273896,
+273904,
+273916,
 273924,
+273928,
+273932,
+273940,
 274030,Malleable Essence of Nature
 274041,Document Box
 274048,
@@ -7419,8 +7426,10 @@ itemId,name
 275067,Scroll of Imbue Chillknife
 275069,Scroll of Rat Familiar
 275604,Venomspew Gloves
+275605,Venomspew Cord
 275606,Venomspew Footpads
 275607,Swarmtender's Gloves
+275608,Swarmtender's Cord
 275609,Swarmtender's Footpads
 275612,Bileblister Boots
 275613,Hivethrasher's Claws
@@ -7563,19 +7572,31 @@ itemId,name
 278265,Nutritious Slime Sludge
 278991,
 279046,Cracked Crab Pincer
+279246,Torch of Light
 279247,Steadfast Libram
 279248,Libram of Infusion
+279249,Totem of Urgency
 279250,Idol of Swiftness
 279251,Idol of the Ursine Twins
+279252,Elderwild Waistcord
 279253,Outlaw's Collar
+279254,Elderwild Pants
 279255,Eternity Pauldrons
 279256,Tranquil Wristguards
+279257,Mourning Handguards
 279258,Wild Leather Armor Kit
 279259,Ironwood Blade
+279260,Forest Defender's Axe
 279261,Greenhammer
+279262,Evergreen Shield
+279263,Depleted Thorium Sabatons
+279264,Heavy Thorium Gauntlets
+279266,Robes of Fiery Devastation
 279269,Fel Cape
+279270,Cloak of Earth and Sky
 279271,Felblood Soul Bag
 279272,SAF-T Ultra Precision Scope
+279273,Hyper Deluxe Sniper Rifle Mk XVII
 279276,Mathystral Amulet Fragment
 279277,Mathystral Amulet
 279450,Fractured Insignia
@@ -7671,6 +7692,7 @@ itemId,name
 282088,
 282094,
 282097,
+282416,Glowing Recall Crystal
 282423,Consecrated Scroll
 282550,
 282551,
