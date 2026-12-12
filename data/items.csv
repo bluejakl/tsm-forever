@@ -7400,14 +7400,19 @@ itemId,name
 273295,Seasonal Fish Steaks
 273636,Chef's Knife
 273815,Airy Windseeker's Shirt
+273884,
 273892,
 273896,
+273900,
 273904,
+273908,
+273912,
 273916,
 273924,
 273928,
 273932,
 273940,
+273944,
 274030,Malleable Essence of Nature
 274041,Document Box
 274048,
@@ -7449,6 +7454,7 @@ itemId,name
 275893,Searing Gourd
 275894,Ghastly Cloth
 275895,Fading Echo
+275939,Arcane Fragment
 275940,Solidified Mana Shard
 276101,Zizplink's Grocery List
 276158,Crystallized Shard
@@ -7591,6 +7597,7 @@ itemId,name
 279262,Evergreen Shield
 279263,Depleted Thorium Sabatons
 279264,Heavy Thorium Gauntlets
+279265,Azerothium Legplates
 279266,Robes of Fiery Devastation
 279269,Fel Cape
 279270,Cloak of Earth and Sky
@@ -7840,6 +7847,7 @@ itemId,name
 286271,Khadgar's Silver Coin
 286273,Maiev Shadowsong's Silver Coin
 286274,Medivh's Silver Coin
+286279,Anduin Wrynn's Gold Coin
 286280,Uther Lightbringer's Gold Coin
 286281,Arthas' Gold Coin
 286288,Lady Jaina Proudmoore's Gold Coin
