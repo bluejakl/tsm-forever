@@ -6247,12 +6247,23 @@ itemId,name
 17189,Metal Buckler
 17190,Ornate Buckler
 17192,Reinforced Targe
+17194,Holiday Spices
+17196,Holiday Spirits
+17197,Gingerbread Cookie
+17198,Egg Nog
+17200,Recipe: Gingerbread Cookie
+17201,Recipe: Egg Nog
 17202,Snowball
 17222,Spider Sausage
+17303,Blue Ribboned Wrapping Paper
+17304,Green Ribboned Wrapping Paper
+17307,Purple Ribboned Wrapping Paper
+17344,Candy Cane
 17413,Codex: Prayer of Fortitude
 17414,Codex: Prayer of Fortitude II
 17682,Book: Gift of the Wild
 17683,Book: Gift of the Wild II
+17720,Schematic: Snowmaster 9000
 17747,Razorlash Root
 17781,The Pariah's Instructions
 17922,Lionfur Armor
@@ -6549,6 +6560,7 @@ itemId,name
 21151,Rumsey Rum Black Label
 21153,Raw Greater Sagefish
 21177,Symbol of Kings
+21213,Preserved Holly
 21217,Sagefish Delight
 21219,Recipe: Sagefish Delight
 21277,Tranquil Mechanical Yeti
@@ -6587,6 +6599,8 @@ itemId,name
 24281,Carved Ivory Bone
 24282,Rogue's Diary
 24283,An Antique Gun
+34086,Winter Boots
+34087,Green Winter Clothes
 210781,Phoenix Bindings
 211780,Scroll: KWYJIBO
 211784,Scroll: WUBBA WUBBA
