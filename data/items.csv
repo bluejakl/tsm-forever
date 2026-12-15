@@ -1274,6 +1274,7 @@ itemId,name
 3421,Simple Wildflowers
 3422,Beautiful Wildflowers
 3423,Bouquet of White Roses
+3424,Bouquet of Black Roses
 3426,Bold Yellow Shirt
 3427,Stylish Black Shirt
 3428,Common Gray Shirt
@@ -7604,6 +7605,7 @@ itemId,name
 279264,Heavy Thorium Gauntlets
 279265,Azerothium Legplates
 279266,Robes of Fiery Devastation
+279268,Rime-encrusted Boots
 279269,Fel Cape
 279270,Cloak of Earth and Sky
 279271,Felblood Soul Bag
@@ -7852,12 +7854,14 @@ itemId,name
 286271,Khadgar's Silver Coin
 286273,Maiev Shadowsong's Silver Coin
 286274,Medivh's Silver Coin
+286275,Prince Magni Bronzebeard's Silver Coin
 286279,Anduin Wrynn's Gold Coin
 286280,Uther Lightbringer's Gold Coin
 286281,Arthas' Gold Coin
 286288,Lady Jaina Proudmoore's Gold Coin
 286290,Lady Katrana Prestor's Gold Coin
 286292,Tirion Fordring's Gold Coin
+286293,Archimonde's Gold Coin
 286299,Thrall's Gold Coin
 286300,Sonya Darkhallow's Gold Coin
 286302,Zarla Ober's Gold Coin
