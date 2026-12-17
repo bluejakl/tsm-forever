@@ -6718,6 +6718,7 @@ itemId,name
 249430,Magenta Dye
 249431,Viridian Dye
 249432,Sandpaper
+249488,Formula: Enchant Bracer - Agility
 249695,Fel-Tainted Flesh
 249726,Azerothium Bar
 249796,Hyjal Berries
@@ -6750,6 +6751,12 @@ itemId,name
 250080,Breakfast Omelette
 250081,Clam Linguine
 250175,Recipe: Bat Hachee
+250176,Recipe: Savory Turtle Stew
+250177,Recipe: Flank au Poivre
+250178,Recipe: Bear Bruscitti
+250180,Recipe: Swiftstrike Steak
+250183,Recipe: Prehistoric Pulled Raptor
+250189,Recipe: Clam Linguine
 250327,Potion of Predatory Senses
 250328,Elixir of Cunning
 250329,Elixir of the Phalanx
@@ -7447,9 +7454,11 @@ itemId,name
 273908,
 273912,
 273916,
+273920,
 273924,
 273928,
 273932,
+273936,
 273940,
 273944,
 273948,
@@ -7691,6 +7700,7 @@ itemId,name
 279990,Alchemy Laboratory
 280399,Damaged Scimitar
 280400,Worn Bludgeon
+280603,
 280697,Plagued Cockroach
 280699,Undercity Cockroach
 280703,Jungle Boa
