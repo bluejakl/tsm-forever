@@ -7379,6 +7379,8 @@ itemId,name
 268418,Scarce Herb Seeds
 268502,Tiny Bronze Whelpling
 268503,Tiny Azure Whelpling
+268607,
+268610,
 269739,Bloody Tuft of Fur
 269900,Centaur Banner Deployment Device
 269902,Hoof-Shaped Foot Pedal
@@ -7446,22 +7448,34 @@ itemId,name
 273636,Chef's Knife
 273815,Airy Windseeker's Shirt
 273884,
+273887,
 273888,
+273891,
 273892,
+273895,
 273896,
+273899,
 273900,
+273903,
 273904,
 273908,
+273911,
 273912,
 273916,
 273920,
 273924,
 273928,
+273930,
+273931,
 273932,
+273935,
 273936,
+273939,
 273940,
 273944,
+273947,
 273948,
+273950,
 274030,Malleable Essence of Nature
 274041,Document Box
 274048,
@@ -7508,6 +7522,7 @@ itemId,name
 276101,Zizplink's Grocery List
 276158,Crystallized Shard
 276160,Mana Fragment
+276541,Spiritcaller Boots
 276992,Cloudy Skyforged Chainmail
 276993,Cloudy Skyforged Wristguards
 276994,Cloudy Skyforged Gauntlets
@@ -7906,6 +7921,7 @@ itemId,name
 286290,Lady Katrana Prestor's Gold Coin
 286292,Tirion Fordring's Gold Coin
 286293,Archimonde's Gold Coin
+286294,Valdrus Blackthorne's Gold Coin
 286299,Thrall's Gold Coin
 286300,Sonya Darkhallow's Gold Coin
 286302,Zarla Ober's Gold Coin
