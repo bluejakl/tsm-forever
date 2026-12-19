@@ -4382,6 +4382,7 @@ itemId,name
 12790,Arcanite Champion
 12792,Volcanic Hammer
 12794,Masterwork Stormhammer
+12797,Frostguard
 12798,Annihilator
 12799,Large Opal
 12800,Azerothian Diamond
@@ -7370,6 +7371,9 @@ itemId,name
 264229,Schematic: EZ-Thro Field Transporter: Gadgetzan
 264230,Schematic: SAF-T Emergency Ripper: Everlook
 264231,Schematic: EZ and SAF Field Transporter: Mt. Hyjal
+266144,
+266145,
+266147,
 267341,Sweetpaw Jam
 267474,Galeswept Forestshroom
 268109,Musical Gustjumper
@@ -7379,6 +7383,8 @@ itemId,name
 268418,Scarce Herb Seeds
 268502,Tiny Bronze Whelpling
 268503,Tiny Azure Whelpling
+268605,
+268606,
 268607,
 268610,
 269739,Bloody Tuft of Fur
@@ -7456,26 +7462,32 @@ itemId,name
 273896,
 273899,
 273900,
+273902,
 273903,
 273904,
+273906,
 273908,
 273911,
 273912,
 273916,
+273919,
 273920,
 273924,
 273928,
 273930,
 273931,
 273932,
+273934,
 273935,
 273936,
 273939,
 273940,
+273942,
 273944,
 273947,
 273948,
 273950,
+273951,
 274030,Malleable Essence of Nature
 274041,Document Box
 274048,
@@ -7911,12 +7923,14 @@ itemId,name
 286268,Fandral Staghelm's Silver Coin
 286270,High Tinker Mekkatorque's Silver Coin
 286271,Khadgar's Silver Coin
+286272,King Terenas Menethil's Silver Coin
 286273,Maiev Shadowsong's Silver Coin
 286274,Medivh's Silver Coin
 286275,Prince Magni Bronzebeard's Silver Coin
 286279,Anduin Wrynn's Gold Coin
 286280,Uther Lightbringer's Gold Coin
 286281,Arthas' Gold Coin
+286283,Arugal's Gold Coin
 286288,Lady Jaina Proudmoore's Gold Coin
 286290,Lady Katrana Prestor's Gold Coin
 286292,Tirion Fordring's Gold Coin
@@ -7939,6 +7953,7 @@ itemId,name
 286316,Mason's Copper Coin
 286317,Ofalo's Copper Coin
 286318,Sair's Copper Coin
+286327,Rhonin's Gold Coin
 286328,Elaadrin Evengale's Silver Coin
 286533,
 286534,
