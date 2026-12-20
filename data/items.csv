@@ -4333,6 +4333,7 @@ itemId,name
 12552,Blisterbane Wrap
 12555,Battlechaser's Greaves
 12607,Brilliant Chromatic Scale
+12612,Runic Plate Helm
 12613,Runic Breastplate
 12614,Runic Plate Leggings
 12618,Enchanted Thorium Breastplate
@@ -6145,6 +6146,7 @@ itemId,name
 16168,Heaven Peach
 16169,Wild Ricecake
 16170,Steamed Mandu
+16171,Shinsollo
 16202,Lesser Eternal Essence
 16203,Greater Eternal Essence
 16204,Illusion Dust
@@ -7374,6 +7376,7 @@ itemId,name
 266144,
 266145,
 266147,
+266149,
 267341,Sweetpaw Jam
 267474,Galeswept Forestshroom
 268109,Musical Gustjumper
@@ -7386,6 +7389,8 @@ itemId,name
 268605,
 268606,
 268607,
+268608,
+268609,
 268610,
 269739,Bloody Tuft of Fur
 269900,Centaur Banner Deployment Device
@@ -7460,20 +7465,25 @@ itemId,name
 273892,
 273895,
 273896,
+273898,
 273899,
 273900,
 273902,
 273903,
 273904,
 273906,
+273907,
 273908,
+273910,
 273911,
 273912,
 273916,
 273919,
 273920,
 273924,
+273926,
 273928,
+273929,
 273930,
 273931,
 273932,
@@ -7483,9 +7493,13 @@ itemId,name
 273939,
 273940,
 273942,
+273943,
 273944,
+273945,
+273946,
 273947,
 273948,
+273949,
 273950,
 273951,
 274030,Malleable Essence of Nature
@@ -7534,6 +7548,7 @@ itemId,name
 276101,Zizplink's Grocery List
 276158,Crystallized Shard
 276160,Mana Fragment
+276538,Spiritcaller Kilt
 276541,Spiritcaller Boots
 276992,Cloudy Skyforged Chainmail
 276993,Cloudy Skyforged Wristguards
@@ -7675,6 +7690,7 @@ itemId,name
 279264,Heavy Thorium Gauntlets
 279265,Azerothium Legplates
 279266,Robes of Fiery Devastation
+279267,Mana-infused Cord
 279268,Rime-encrusted Boots
 279269,Fel Cape
 279270,Cloak of Earth and Sky
@@ -7918,6 +7934,7 @@ itemId,name
 286152,Plated Armorfish
 286263,Muradin Bronzebeard's Silver Coin
 286264,Aegwynn's Silver Coin
+286265,Alleria's Silver Coin
 286266,Antonidas' Silver Coin
 286267,Arcanist Doan's Silver Coin
 286268,Fandral Staghelm's Silver Coin
