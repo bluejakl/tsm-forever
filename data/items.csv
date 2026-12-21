@@ -6114,6 +6114,7 @@ itemId,name
 16004,Dark Iron Rifle
 16005,Dark Iron Bomb
 16006,Delicate Arcanite Converter
+16007,Flawless Arcanite Rifle
 16008,Master Engineer's Goggles
 16022,Arcanite Dragonling
 16023,Masterwork Target Dummy
@@ -7375,6 +7376,7 @@ itemId,name
 264231,Schematic: EZ and SAF Field Transporter: Mt. Hyjal
 266144,
 266145,
+266146,
 266147,
 266149,
 267341,Sweetpaw Jam
@@ -7477,7 +7479,9 @@ itemId,name
 273910,
 273911,
 273912,
+273914,
 273916,
+273918,
 273919,
 273920,
 273924,
