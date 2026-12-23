@@ -5317,6 +5317,7 @@ itemId,name
 14864,Warleader's Belt
 14865,Warleader's Greaves
 14866,Warleader's Crown
+14867,Warleader's Leggings
 14868,Warleader's Shoulders
 14869,Warleader's Bracers
 14895,Saltstone Surcoat
@@ -7466,18 +7467,21 @@ itemId,name
 273888,
 273891,
 273892,
+273893,
 273894,
 273895,
 273896,
 273898,
 273899,
 273900,
+273901,
 273902,
 273903,
 273904,
 273906,
 273907,
 273908,
+273909,
 273910,
 273911,
 273912,
@@ -7486,8 +7490,11 @@ itemId,name
 273918,
 273919,
 273920,
+273922,
 273924,
+273925,
 273926,
+273927,
 273928,
 273929,
 273930,
