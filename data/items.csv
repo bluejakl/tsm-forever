@@ -7504,6 +7504,7 @@ itemId,name
 273918,
 273919,
 273920,
+273921,
 273922,
 273923,
 273924,
@@ -7562,8 +7563,10 @@ itemId,name
 275613,Hivethrasher's Claws
 275615,Hivethrasher's Boots
 275616,Scalegut Clenchers
+275617,Scalegut Belt
 275618,Scalegut Treaders
 275619,Broodwatcher's Clenchers
+275620,Broodwatcher's Belt
 275621,Broodwatcher's Treaders
 275622,Goregasher Grips
 275625,Clutchlord's Grips
@@ -7582,6 +7585,7 @@ itemId,name
 276158,Crystallized Shard
 276160,Mana Fragment
 276538,Spiritcaller Kilt
+276539,Spiritcaller Gloves
 276540,Spiritcaller Mantle
 276541,Spiritcaller Boots
 276992,Cloudy Skyforged Chainmail
