@@ -6587,6 +6587,7 @@ itemId,name
 21213,Preserved Holly
 21217,Sagefish Delight
 21219,Recipe: Sagefish Delight
+21223,Black Stone
 21277,Tranquil Mechanical Yeti
 21278,Stormshroud Gloves
 21301,Green Helper Box
@@ -7559,8 +7560,10 @@ itemId,name
 275608,Swarmtender's Cord
 275609,Swarmtender's Footpads
 275610,Bileblister Claws
+275611,Bileblister Girdle
 275612,Bileblister Boots
 275613,Hivethrasher's Claws
+275614,Hivethrasher's Girdle
 275615,Hivethrasher's Boots
 275616,Scalegut Clenchers
 275617,Scalegut Belt
